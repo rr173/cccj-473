@@ -6,10 +6,19 @@
 在此之上提供**淘汰杯赛管理**：按对阵位置建杯、接入预登记实辩开赛、采用裁决晋级、
 迟报回避/分数变动驱动的暂停与恢复、换胜者子树退出重打，以及冠军的产生与暂缺。
 
+并提供**杯赛场地管理与排场**：为选定杯赛启用房间管理，录入各对阵的 UTC 备选时段
+（`[起点, 终点)`）；在胜者未知时按对阵树依赖做全局最优排场（先最大化排上数、
+再最小化对已通知房间/时段的改动），跨杯统筹同一房间、避让封场与重叠预约；
+临时封场后受影响预约立即不可开赛，修订按“封场前最后通知”计量改动；
+现场开赛在“现行预约时段内 + 房间已腾空 + 两个直接前序确已清场 + 杯赛原开赛条件
+满足”时一次性接入实辩并占房，场务按实际实辩逐条确认清场；赛务与场务可经独立
+连接并发办理，全部状态落库、重启可续。
+
 - 仅依赖 Python 标准库（`sqlite3` / `fractions` / `dataclasses` / `json` …），Python ≥ 3.10。
 - 所有历史提交只作废、不删除；签章表只追加，并有 SQLite 触发器禁止 `UPDATE/DELETE`。
 - 胜负一律用 `fractions.Fraction` 比较“各项平均得分之和”，同分即并列，杜绝浮点误差。
-- 杯赛状态全部落库（六张杯赛表 + 审计轨迹），重开数据库即可续办；普通单场流程沿用原入口。
+- 杯赛与场地状态全部落库（杯赛六张表 + 场地六张表 + 审计轨迹），重开数据库即可续办；
+  普通单场流程与未启用场地管理的杯赛沿用原入口。
 
 ## 快速开始
 
@@ -25,7 +34,12 @@ python3 examples/run_demo.py --db /tmp/debate.db
 python3 examples/run_cup_demo.py
 python3 examples/run_cup_demo.py --db /tmp/cup.db
 
-# 3) 单元/集成测试（52 个用例，含以 python -I 子进程跑两份完整演示）
+# 3) 场地管理端到端例子（启用/录入/最优排场/封场修订/现场放行/逐条清场/
+#    待排恢复/换胜者重打预约/并发不变量/重开续办，57 项断言）
+python3 examples/run_venue_demo.py
+python3 examples/run_venue_demo.py --db /tmp/venue.db
+
+# 4) 单元/集成测试（78 个用例，含以 python -I 子进程跑三份完整演示与多线程并发用例）
 python3 -m unittest discover -s tests -v
 ```
 
@@ -33,11 +47,15 @@ python3 -m unittest discover -s tests -v
 
 - `debate_league_demo.db`：单场演示 SQLite 数据库（含 `audit_log` 全量轨迹）；
 - `cup_demo.db`：杯赛演示数据库（含杯赛六张表与杯赛审计事件）；
+- `venue_demo.db`：场地演示数据库（含房间/备选时段/预约版本链/封场影响快照/占场清场）；
 - `seals.json`：两份签章的完整快照与 sha256 摘要校验结果；
 - `current_status_after_makeup.json`：补评后现行状态；
 - `confirmations.json`：两所学校各自对签章 #1/#2 的确认记录；
 - `cup_bracket.json / cup_ready_fixtures.json / cup_final_fixture_detail.json /
-  cup_events.json`：杯赛对阵树、可开赛清单、决赛台账（含退出/暂停原因）与操作先后顺序。
+  cup_events.json`：杯赛对阵树、可开赛清单、决赛台账（含退出/暂停原因）与操作先后顺序；
+- `venue_schedule_overview.json / venue_closure_replan.json /
+  venue_room_status.json / venue_events.json`：场地最新通知/历史/待排三桶视图、
+  封场修订改动报告、房间占场状态与场地审计顺序。
 
 演示脚本与测试都会自行把仓库根目录加入 `sys.path`，因此从任意工作目录运行均可。
 
@@ -71,6 +89,19 @@ python3 -m unittest discover -s tests -v
 | 查询席位来源/可用队伍/实辩/签章/暂停重打原因与操作顺序 | `cup_bracket / cup_ready_fixtures / fixture_detail / cup_fixture_events` |
 | 重开数据库可继续赛务 | 杯赛状态全落库无内存缓存；`tests.test_cup.CupPersistenceTests` 专测 |
 | 杯赛可跑例子与测试 | `examples/run_cup_demo.py`（46 项断言）、`tests/test_cup.py`（25 用例） |
+| 为选定杯赛启用场地管理、全局房间统筹所有场地杯 | `enable_venue_management / register_room / list_rooms`；表 `cup_venue_settings / venue_rooms` |
+| 录入各对阵 UTC 备选时段 `[start,end)` | `add_fixture_slots`（dict 或 `(房间,起,止)`）；表 `cup_fixture_slots`，终点晚于起点校验 |
+| 胜者未知时排场；下游不早于两前序排定结束；清场取实际清场时间、开赛未清场暂用原定结束 | `venue.optimize_schedule` 拓扑 DFS；前序边界 `locked_boundary`（`cleared_at` 优先，否则预约 `end_utc`） |
+| 发布/修订只安排未开赛与换胜者重打对阵；已开赛安排留历史、不复用 | `schedule_cup`（`publish/revision`）；在用实辩对阵锁定排除，重打插入新版本预约 |
+| 一次安排避开封场/其他杯赛现行安排/批内重叠；数量优先、同分保留原通知 | DFS 分支限界字典序目标 `(排上数最大, 改动数最小)`；冲突物含全库现行预约与未清场历史占房 |
+| 排不下留待排、其未开赛下游连带不排 | 前序边界缺失即不可排；报告 `pending[].reason`（`upstream_pending/no_future_slot/...`） |
+| 查询区分最新通知/历史安排/待排 | `venue_schedule_overview` 三桶 `latest_notifications / history_arrangements / pending_fixtures`；`fixture_detail()["venue"]` |
+| 登记封场后受影响未开赛预约立即不可开赛；修订按封场前最后通知计改动 | `register_closure` 快照 `venue_closure_impacts`；报告 `closure_changes[].changed_since_closure` |
+| 现场开赛须在现行预约时段内、房间腾空、杯赛原条件满足；一次开赛接入实辩并占房 | `venue_open_fixture`（`open_cup_fixture` 对启用杯自动路由）单事务复用 `_attach_cup_debate` + 预约转 `in_use` |
+| 清场只认场务按实际实辩确认；暂停/签章/退赛/时段结束不替代；重复确认旧实辩不误清新实辩 | `confirm_debate_cleared / confirm_room_cleared` 按预约 id 单行更新、幂等；表 `venue_reservations.cleared_at` |
+| 同胜者恢复沿用原实辩/预约；换胜者重打需新预约+新实辩，旧房未清场不可用 | 复用杯赛恢复/换胜者引擎；预约版本链与 `venue_reservations` 占房闸门；`test_venue.WinnerChangeReplayVenueTests` |
+| 赛务/场务独立连接并发等价逐笔；重启续办；未启用杯赛原流程 | `BEGIN IMMEDIATE` + busy_timeout/WAL + 部分唯一索引；`tests/test_venue.py` 25 用例（含 6 线程并发排场、8 线程抢开同对阵、重开续办） |
+| 场地可跑例子 | `examples/run_venue_demo.py`（57 项断言 + 4 份 JSON），`tests/test_venue.py` 含 `-I` 子进程演示测试 |
 
 ## 演示时间线（`examples/run_demo.py`）
 
@@ -214,6 +245,134 @@ svc.cup_bracket(cup_id)["champion"]   # 生效决赛裁决的胜者；暂停/未
   cup_verdict_adopted / cup_suspension_opened`），采用结果的 `outcome` 记录
   首次采用/同胜者恢复/换胜者/重打采用。
 
+## 场地管理与排场（封场修订 + 现场放行）
+
+### 角色与对象
+
+- **赛务**：启用杯赛场地管理、登记全局房间、为各对阵录入备选时段、发布/修订排场、
+  登记临时封场、查看最新通知/历史/待排。
+- **场务**：在现场按实际实辩放行开赛、确认房间清场。
+- **房间 `venue_rooms`**：全局登记（代码唯一），同一房间统筹**所有**启用场地管理的
+  杯赛；跨杯预约在同一次排产中即互相避让。
+- **备选时段 `cup_fixture_slots`**：赛务为每个对阵录入的候选
+  `(房间, start_utc, end_utc)`，UTC 半开区间 **含起点、不含终点**；候选只是菜单，
+  本身不是预约。
+- **预约版本链 `venue_reservations`**：每次发布/修订为可排对阵生成一条通知版本；
+  每对阵至多一条 `is_current=1`（部分唯一索引兜底）。状态机：
+
+  ```
+  notified ──修订被新通知替换──> superseded   （未开赛旧通知，历史）
+          ──本次排不下撤回────> retracted     （对阵转待排，历史可查）
+          ──现场放行──────────> in_use        （绑定 debate_id/link_id，占房锁定）
+          ──场务按该实辩确认──> cleared       （历史安排）
+  ```
+
+  换胜者重打时，旧决赛/下游实辩的预约若已 `in_use`，修订只把它的 `is_current`
+  置 0（状态仍 `in_use`，清场状态继续由该行承载），另插新版本 `notified` 预约；
+  **旧已开赛安排永不移动、永不作为重打预约复用**。
+
+### 排场规则（`schedule_cup` / `publish_cup_schedule` / `replan_cup_schedule`）
+
+1. **可排集合**：杯赛中没有在用实辩的对阵；其中带 `withdrawn` 实辩的是“换胜者
+   需重打”对阵。已有在用实辩（进行中/已决/暂停）的对阵整体锁定，不参与本次排产。
+2. **候选过滤**：只取 `end_utc > 当前时钟` 的尚未结束备选时段。
+3. **前序时间边界**（对阵树按轮次拓扑处理，下游有两个直接前序）：
+   - 前序本次也在排产且被选中 → 取其**新预约结束**；
+   - 前序已清场（其在用实辩预约有 `cleared_at`）→ 取**实际清场时间**；
+   - 前序已开赛未清场 → 暂取其**原定预约结束时间**；
+   - 前序未排定/无预约 → 边界缺失，下游不可排（连带待排）。
+   约束为 `下游.start >= 边界`（端点相等允许）。
+4. **避让物**：所有封场区间（按房间重叠）、全库所有 `is_current=1` 现行预约
+   （含其他杯赛）、以及已开赛未清场但已不是最新通知的历史占房；批内选中的预约
+   两两同房不重叠（半开区间端点相接不冲突）。
+5. **优化目标（精确 DFS + 分支限界）**：字典序
+   `(排上对阵数最大, 相对各对阵封场/上一最新通知位置的改动数最小)`。
+   首次通知不算改动；数量相同且原位置仍可行时，保留原房间与时段、不新建版本。
+6. **落库与报告**：单事务应用全部决定并写 `venue_schedule_published` 审计；
+   返回 `scheduled_count / preserved_count / changed_count / new_count /
+   pending_count / placements[] / pending[] / optimization / closure_changes[]`。
+
+### 封场与改动基线
+
+`register_closure(room, start, end, reason=...)` 追加封场记录，并把登记瞬间与该
+区间重叠的现行预约快照写入 `venue_closure_impacts`（含封场前最后通知的房间/起止/
+版本）。封场不自动改预约：受影响的未开赛预约在查询中 `closure_blocked=true`，
+且 `venue_open_fixture` 立即拒绝开赛。之后赛务 `replan_cup_schedule` 时，报告与
+`closure_detail` 对每处封场给出 `changed_since_closure`——始终相对**该次封场前
+最后通知的位置**计量，后续修订不会改写基线。
+
+### 现场放行与清场
+
+`venue_open_fixture(fixture_id, debate_id, actor=...)`（对启用场地管理的杯赛，
+`open_cup_fixture` 会自动路由到同一实现）在一个 `BEGIN IMMEDIATE` 事务内依次校验：
+
+1. 对阵有现行 `notified` 预约且未开过赛；
+2. 当前 UTC 时钟落在 `[start_utc, end_utc)` 内；
+3. 预约区间不与任何封场重叠；
+4. 该房间没有 `opened_at 非空且 cleared_at 为空` 的占房（**房间已经腾空**）；
+5. 两个直接前序的在用实辩均有对应预约且已 `cleared_at`（**前序确已清场**）；
+6. 杯赛原有开赛条件全部满足（实辩未接入过杯赛、未交分未签章、上游已决未暂停、
+   A/B 学校与席位一致、同对阵无在用实辩）——复用
+   `CupMixin._attach_cup_debate` 的全部校验与 `cup_fixture_debates` 写入。
+
+通过后同一事务把预约置 `in_use` 并回写 `debate_id/link_id/opened_at`：
+**一次开赛既接入实辩也占用房间**。
+
+`confirm_debate_cleared(debate_id, actor=...)` /
+`confirm_room_cleared(reservation_id=..., debate_id=...)` 只更新指定预约行
+（`cleared_at/cleared_by/state='cleared'`），重复确认幂等返回
+`idempotent_repeat=true`。暂停收分/签章、裁决采用、退赛退出、预约时间结束都
+**不会**写入清场；因此重复确认旧实辩绝不会释放之后进入同一房间的新实辩——
+清场严格按实际实辩逐条绑定。
+
+### 并发与持久化
+
+- 每个 `LeagueService` 持有独立 SQLite 连接；连接设置 `busy_timeout=30s`、
+  库文件使用 WAL；场地写方法以 `BEGIN IMMEDIATE` 立即取写锁并对锁竞争重试，
+  多连接并发的排场/封场/放行/清场等价于逐笔办理（测试含 6 线程并发修订、
+  8 线程抢开同一对阵恰好一场成功）。
+- 预约、版本链、封场快照、占场与清场时间全部在库；无任何内存缓存。关闭后用
+  新 `LeagueService(db_path)` 重开，`venue_schedule_overview / room_status /
+  fixture_detail["venue"]` 可直接续办（见 `VenuePersistenceAndConcurrencyTests`
+  与 `run_venue_demo.py` 第 7 节）。
+- 未启用场地管理的杯赛不写任何场地表，`open_cup_fixture` 走原有五校验流程，
+  行为与旧版本完全一致。
+
+### 场地 API 速览
+
+```python
+from debate_league import LeagueService
+
+svc = LeagueService("venue.db")
+room_a = svc.register_room("A-HALL", "辩论 A 厅")          # 全局房间
+cup_id = svc.create_cup("CUP-2026", "春季杯", schools)
+svc.enable_venue_management(cup_id, actor="赛务主管")
+
+# 赛务录入备选时段（dict 或元组；时间为 UTC ISO，Z 或 +00:00 均可）
+svc.add_fixture_slots(fixture_id, [
+    {"room_code": "A-HALL", "start": "2026-12-07T02:00:00Z",
+     "end": "2026-12-07T03:00:00Z"},
+    ("B-HALL", "2026-12-07T02:00:00+00:00", "2026-12-07T03:00:00+00:00"),
+])
+plan = svc.schedule_cup(cup_id)        # 发布/修订同一引擎；别名 publish_cup_schedule
+plan = svc.replan_cup_schedule(cup_id)  # 封场后修订（改动基线=封场前最后通知）
+
+# 封场
+closure = svc.register_closure("A-HALL", "2026-12-07T02:00:00Z",
+                              "2026-12-07T05:00:00Z", reason="临时封场")
+svc.closure_detail(closure["closure_id"])
+
+# 场务现场放行（也可直接调 svc.open_cup_fixture，启用杯会自动路由）
+svc.venue_open_fixture(fixture_id, debate_id, actor="现场放行员")
+svc.confirm_debate_cleared(debate_id, actor="场务老周")
+
+# 查询三桶视图 / 房间状态 / 场地审计
+svc.venue_schedule_overview(cup_id)   # latest_notifications / history_arrangements / pending_fixtures
+svc.room_status("A-HALL")             # vacant / active_occupancies / current_reservations
+svc.venue_cup_events(cup_id)
+svc.fixture_detail(fixture_id)["venue"]
+```
+
 ## 数据库表
 
 - `schools / debates / teams / debaters / judges / items`：赛前登记与配置；
@@ -227,7 +386,12 @@ svc.cup_bracket(cup_id)["champion"]   # 生效决赛裁决的胜者；暂停/未
 - `verdict_confirmations`：学校 × 签章的分别确认；
 - `cups / cup_entrants / cup_fixtures / cup_fixture_debates / cup_adoptions /
   cup_suspensions`：淘汰杯赛的杯赛、参赛位置、对阵树、实辩接入、裁决采用与暂停开合；
-- `audit_log`：所有关键动作与处置结果的 JSON 轨迹（杯赛动作为 `cup_*` 前缀）。
+- `venue_rooms / cup_venue_settings / cup_fixture_slots / venue_closures /
+  venue_closure_impacts / venue_reservations`：全局房间、杯赛场地开关、对阵备选时段、
+  封场及其封场前通知快照、预约版本链（兼占场与清场台账）；现行预约部分唯一索引、
+  未清场占场部分索引等在 `schema.py` 中定义；
+- `audit_log`：所有关键动作与处置结果的 JSON 轨迹（杯赛动作为 `cup_*` 前缀，
+  场地动作为 `venue_*` 前缀）。
 
 ## 关键语义约定
 
@@ -248,26 +412,49 @@ svc.cup_bracket(cup_id)["champion"]   # 生效决赛裁决的胜者；暂停/未
    `cup_adoptions.state` 与 `cup_suspensions` 的开合记录即时重算，进程重启后等价。
 9. **退出实辩只出不进**：`cup_fixture_debates` 保留 `withdrawn` 历史行，实辩 id 全局
    唯一，单场流程仍可继续在该实辩上评分签章，但它永远不能再接入任何杯赛对阵。
+10. **时段一律 UTC 半开区间**：输入可写 ISO `Z`/偏移，落库规范化为 `+00:00`；
+    `[start,end)` 端点相接不算重叠，“尚未结束”指 `end > 当前时钟`。
+11. **排场是全局字典序最优**：一次排产同时决定该杯全部可排对阵，先最大化排上数，
+    再最小化相对上一最新通知（封场修订时即封场前最后通知）的位置改动；精确 DFS
+    分支限界求解，规模受对阵数与候选数约束（16 队 15 对阵 × 6 候选实测约 0.17s）。
+12. **前序边界三态**：已清场取 `cleared_at` 实际时间；已开赛未清场暂取预约原定
+    结束；未排定则下游不可排。现场开赛闸门独立再查“前序确已清场”，计划时间不能
+    替代实际清场。
+13. **预约版本只追加、状态可迁移**：最新通知每对阵至多一条；旧通知被替换转
+    `superseded`、排不下撤回转 `retracted`、开赛转 `in_use`、清场转 `cleared`；
+    已开赛行锁定不可移动，换胜者重打必须新建预约与实辩。
+14. **清场逐条绑定实际实辩**：只有场务确认写 `cleared_at`；暂停/签章/退赛/时段结束
+    都不清场；确认按预约/实辩 id 单行生效，重复确认旧实辩是幂等 no-op，绝不影响
+    之后入场的其他实辩。
+15. **并发等价串行、状态全落库**：场地写事务 `BEGIN IMMEDIATE` 串行化 +
+    `busy_timeout` 重试 + 库级部分唯一索引兜底；两个 `LeagueService` 连接可分别
+    属于赛务与场务线程/进程，重启后从 `venue_reservations` 的 `in_use/cleared`
+    状态继续。未启用场地管理的杯赛不经过任何场地闸门。
 
 ## 目录
 
 ```
 debate_league/
-  __init__.py      公共导出
+  __init__.py      公共导出（含 VenueMixin / optimize_schedule / parse_utc）
   errors.py        领域异常
-  schema.py        建表与防篡改触发器（含杯赛六张表）
+  schema.py        建表与防篡改触发器（含杯赛六张表、场地六张表）
   recusal.py       并查集 / 传递闭包 / 分组展示
   assignment.py    可落地分配回溯求解器
   scoring.py       Fraction 平均、胜负、摘要
   status.py        现行状态重算与快照
   cup.py           淘汰杯赛：建杯/开赛/采用/暂停引擎/恢复/换胜者重打/查询
-  service.py       LeagueService 事务化应用服务（继承 CupMixin，挂接暂停引擎）
+  venue.py         场地管理：房间/备选时段/封场/最优排场 DFS/封场修订/
+                   现场放行/按实辩清场/三桶查询/并发事务
+  service.py       LeagueService 事务化应用服务（VenueMixin + CupMixin，挂接暂停引擎）
 examples/
-  run_demo.py      单场端到端例子（五类流程 + 断言 + JSON 报告）
-  run_cup_demo.py  杯赛端到端例子（46 项断言 + JSON 报告）
+  run_demo.py        单场端到端例子（五类流程 + 断言 + JSON 报告）
+  run_cup_demo.py    杯赛端到端例子（46 项断言 + JSON 报告）
+  run_venue_demo.py  场地端到端例子（57 项断言 + 4 份 JSON 报告）
 tests/
   test_debate_league.py  27 个 unittest 用例（含两份演示的 -I 子进程集成测试）
   test_cup.py            25 个杯赛 unittest 用例
+  test_venue.py         25 个场地 unittest 用例（优化器/封场/放行/清场/
+                         换胜者重打/持久化/多线程并发/演示子进程）
 run_demo.sh
 pyproject.toml
 ```

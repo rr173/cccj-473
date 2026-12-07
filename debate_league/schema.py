@@ -292,6 +292,120 @@ CREATE INDEX IF NOT EXISTS idx_cup_suspensions_affected
     ON cup_suspensions(affected_adoption_id, status);
 CREATE INDEX IF NOT EXISTS idx_cup_suspensions_origin
     ON cup_suspensions(origin_adoption_id, status);
+
+-- ============================================================ 场地管理与排场
+-- 房间全局登记：同一房间统筹所有“启用场地管理”的杯赛（跨杯冲突在排场所见即所得）。
+CREATE TABLE IF NOT EXISTS venue_rooms (
+    id          INTEGER PRIMARY KEY,
+    code        TEXT NOT NULL UNIQUE,
+    name        TEXT NOT NULL,
+    created_at  TEXT NOT NULL,
+    note        TEXT
+);
+
+-- 杯赛场地管理开关：只有显式启用的杯赛走预约/清场/现场放行闸门；
+-- 未启用杯赛完全沿用原 open_cup_fixture 流程。
+CREATE TABLE IF NOT EXISTS cup_venue_settings (
+    cup_id       INTEGER PRIMARY KEY REFERENCES cups(id) ON DELETE RESTRICT,
+    enabled_at   TEXT NOT NULL,
+    enabled_by   TEXT,
+    note         TEXT
+);
+
+-- 各对阵可录入的备选时段：一行 = 某房间在 UTC [start_utc, end_utc) 的一个可用窗口
+-- （含起点、不含终点）。录入后只作为排场候选，不直接构成预约。
+CREATE TABLE IF NOT EXISTS cup_fixture_slots (
+    id         INTEGER PRIMARY KEY,
+    cup_id     INTEGER NOT NULL REFERENCES cups(id) ON DELETE RESTRICT,
+    fixture_id INTEGER NOT NULL REFERENCES cup_fixtures(id) ON DELETE RESTRICT,
+    room_id    INTEGER NOT NULL REFERENCES venue_rooms(id) ON DELETE RESTRICT,
+    start_utc  TEXT NOT NULL,
+    end_utc    TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    note       TEXT,
+    UNIQUE (fixture_id, room_id, start_utc, end_utc)
+);
+
+CREATE INDEX IF NOT EXISTS idx_cup_fixture_slots_fixture
+    ON cup_fixture_slots(fixture_id);
+CREATE INDEX IF NOT EXISTS idx_cup_fixture_slots_room_time
+    ON cup_fixture_slots(room_id, start_utc);
+
+-- 临时封场登记：房间在 [start_utc, end_utc) 封闭；登记本身追加保留。
+CREATE TABLE IF NOT EXISTS venue_closures (
+    id            INTEGER PRIMARY KEY,
+    room_id       INTEGER NOT NULL REFERENCES venue_rooms(id) ON DELETE RESTRICT,
+    start_utc     TEXT NOT NULL,
+    end_utc       TEXT NOT NULL,
+    reason        TEXT,
+    actor         TEXT,
+    registered_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_venue_closures_room_time
+    ON venue_closures(room_id, start_utc);
+
+-- 封场登记瞬间受影响的“封场前最后通知”预约快照，
+-- 供修订时按封场前位置精确计算改动数（之后的修订不覆盖该基线）。
+CREATE TABLE IF NOT EXISTS venue_closure_impacts (
+    id              INTEGER PRIMARY KEY,
+    closure_id      INTEGER NOT NULL REFERENCES venue_closures(id) ON DELETE RESTRICT,
+    room_id         INTEGER NOT NULL REFERENCES venue_rooms(id) ON DELETE RESTRICT,
+    cup_id          INTEGER NOT NULL REFERENCES cups(id) ON DELETE RESTRICT,
+    fixture_id      INTEGER NOT NULL REFERENCES cup_fixtures(id) ON DELETE RESTRICT,
+    reservation_id  INTEGER NOT NULL REFERENCES venue_reservations(id) ON DELETE RESTRICT,
+    snapshot_json   TEXT NOT NULL,
+    created_at      TEXT NOT NULL,
+    UNIQUE (closure_id, reservation_id)
+);
+
+-- 预约/占场台账（版本链只追加新版本，旧行只改状态与 is_current，不删除）：
+--   notified   最新通知、尚未开赛（修订被新通知替换 → superseded；本次排不下 → retracted）
+--   in_use     已现场开赛：已接入实辩并占用房间，锁定不可移动
+--   cleared    场务按该场实际实辩确认清场（历史安排）
+--   superseded 修订时被新通知替换的未开赛旧通知（历史安排）
+--   retracted  本次修订未能排下而撤回的旧通知（对阵转为待排，历史仍可查）
+CREATE TABLE IF NOT EXISTS venue_reservations (
+    id                       INTEGER PRIMARY KEY,
+    cup_id                   INTEGER NOT NULL REFERENCES cups(id) ON DELETE RESTRICT,
+    fixture_id               INTEGER NOT NULL REFERENCES cup_fixtures(id) ON DELETE RESTRICT,
+    slot_id                  INTEGER REFERENCES cup_fixture_slots(id) ON DELETE SET NULL,
+    room_id                  INTEGER NOT NULL REFERENCES venue_rooms(id) ON DELETE RESTRICT,
+    start_utc                TEXT NOT NULL,
+    end_utc                  TEXT NOT NULL,
+    version                  INTEGER NOT NULL,
+    state                    TEXT NOT NULL CHECK (state IN (
+                                 'notified', 'in_use', 'cleared',
+                                 'superseded', 'retracted')),
+    -- 每个对阵至多一条“最新通知”
+    is_current               INTEGER NOT NULL DEFAULT 1 CHECK (is_current IN (0, 1)),
+    notified_at              TEXT NOT NULL,
+    notified_by              TEXT,
+    plan_batch_id            TEXT,
+    change_from_reservation_id INTEGER REFERENCES venue_reservations(id),
+    -- 现场开赛：一次开赛同时接入实辩（cup_fixture_debates）并占用房间
+    debate_id                INTEGER REFERENCES debates(id) ON DELETE RESTRICT,
+    link_id                  INTEGER REFERENCES cup_fixture_debates(id) ON DELETE RESTRICT,
+    opened_at                TEXT,
+    opened_by                TEXT,
+    -- 清场只认场务对“本预约对应的实际实辩”的确认；暂停/签章/退赛/时段结束均不写入
+    cleared_at               TEXT,
+    cleared_by               TEXT,
+    clear_note               TEXT,
+    UNIQUE (fixture_id, version)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS ux_venue_reservation_current
+    ON venue_reservations(fixture_id) WHERE is_current = 1;
+CREATE INDEX IF NOT EXISTS idx_venue_reservation_room_time
+    ON venue_reservations(room_id, start_utc);
+CREATE INDEX IF NOT EXISTS idx_venue_reservation_fixture
+    ON venue_reservations(fixture_id, id);
+CREATE INDEX IF NOT EXISTS idx_venue_reservation_debate
+    ON venue_reservations(debate_id);
+CREATE INDEX IF NOT EXISTS idx_venue_reservation_occupancy
+    ON venue_reservations(room_id, cleared_at)
+    WHERE opened_at IS NOT NULL AND cleared_at IS NULL;
 """
 
 

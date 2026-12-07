@@ -344,7 +344,26 @@ class CupMixin:
 
     # ============================================================ 开赛接入
     def open_cup_fixture(self, fixture_id: int, debate_id: int) -> dict:
-        """为对阵开赛：接入一场预登记、未用于杯赛、未交分/签章的实辩。"""
+        """为对阵开赛：接入一场预登记、未用于杯赛、未交分/签章的实辩。
+
+        若该杯赛已启用场地管理，则开赛必须走现场放行闸门（现行预约时段、
+        房间腾空、前序清场等），由 :meth:`VenueMixin.venue_open_fixture`
+        在同一事务内完成“接入实辩 + 占用房间”；未启用场地管理的杯赛沿用原流程。
+        """
+        fixture = self._get_fixture(fixture_id)
+        if self._cup_venue_enabled(fixture["cup_id"]):
+            return self.venue_open_fixture(fixture_id, debate_id)
+        attached = self._attach_cup_debate(fixture_id, debate_id, self.clock())
+        self.conn.commit()
+        return self.fixture_detail(fixture_id)
+
+    def _attach_cup_debate(self, fixture_id: int, debate_id: int, now: str) -> dict:
+        """开赛接入的全部校验与 ``cup_fixture_debates`` 写入（不提交事务）。
+
+        供普通 :meth:`open_cup_fixture` 与场地现场放行在同一写事务内复用，
+        保证“接入实辩”与“占用房间”原子完成；并发下由调用方的
+        ``BEGIN IMMEDIATE`` 写事务串行化。
+        """
         fixture = self._get_fixture(fixture_id)
         cup = self._get_cup(fixture["cup_id"])
         debate = self._get_debate(debate_id)
@@ -406,18 +425,23 @@ class CupMixin:
         if self._active_debate_link(fixture_id) is not None:
             raise ConflictError(f"对阵 {fixture_id} 已有一场在用实辩，不能同时开赛两场")
 
-        now = self.clock()
-        cur = self.conn.execute(
-            """INSERT INTO cup_fixture_debates(
-                   cup_id, fixture_id, debate_id,
-                   slot_a_school_id, slot_b_school_id,
-                   status, attached_at)
-               VALUES (?, ?, ?, ?, ?, 'active', ?)""",
-            (
-                cup["id"], fixture_id, debate_id,
-                expected["A"], expected["B"], now,
-            ),
-        )
+        try:
+            cur = self.conn.execute(
+                """INSERT INTO cup_fixture_debates(
+                       cup_id, fixture_id, debate_id,
+                       slot_a_school_id, slot_b_school_id,
+                       status, attached_at)
+                   VALUES (?, ?, ?, ?, ?, 'active', ?)""",
+                (
+                    cup["id"], fixture_id, debate_id,
+                    expected["A"], expected["B"], now,
+                ),
+            )
+        except sqlite3.IntegrityError as exc:
+            # 并发竞态下部分唯一索引/全局唯一索引兜底
+            raise ConflictError(
+                f"对阵 {fixture_id} 开赛冲突（实辩 {debate_id} 可能已被其他连接接入）：{exc}"
+            ) from exc
         link_id = int(cur.lastrowid)
         self._audit(
             "cup_fixture_opened",
@@ -430,11 +454,17 @@ class CupMixin:
                 "link_id": link_id,
                 "slot_a_school_id": expected["A"],
                 "slot_b_school_id": expected["B"],
+                "venue_managed": self._cup_venue_enabled(cup["id"]),
             },
             actor="杯赛管理",
         )
-        self.conn.commit()
-        return self.fixture_detail(fixture_id)
+        return {
+            "fixture": fixture,
+            "cup": cup,
+            "link_id": link_id,
+            "expected": expected,
+            "attached_at": now,
+        }
 
     def _active_link_for_debate(self, debate_id: int) -> Optional[sqlite3.Row]:
         return self.conn.execute(
@@ -1073,6 +1103,12 @@ class CupMixin:
                  "withdrawn_at": l["withdrawn_at"]}
                 for l in links if l["status"] == "withdrawn"
             ],
+            # 场地管理段：未启用杯赛为 None；启用后给出最新通知/历史预约/候选时段/闸门状态
+            "venue": (
+                self.venue_fixture_section(fixture)
+                if self._cup_venue_enabled(cup_id)
+                else None
+            ),
         }
         return view
 

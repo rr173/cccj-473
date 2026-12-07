@@ -1,0 +1,963 @@
+[
+  {
+    "audit_id": 5,
+    "at": "2026-12-07T01:30:00+00:00",
+    "actor": "赛务主管",
+    "action": "venue_cup_enabled",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "code": "VEN-2026",
+      "name": "2026 校际场地淘汰杯",
+      "enabled_by": "赛务主管",
+      "note": null
+    }
+  },
+  {
+    "audit_id": 9,
+    "at": "2026-12-07T01:30:00+00:00",
+    "actor": "赛务",
+    "action": "venue_slots_recorded",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 1,
+      "round": 1,
+      "position": 0,
+      "added": [
+        {
+          "slot_id": 1,
+          "fixture_id": 1,
+          "room_id": 1,
+          "room_code": "VA-R1",
+          "room_name": "辩论 A 厅",
+          "start_utc": "2026-12-07T02:00:00+00:00",
+          "end_utc": "2026-12-07T03:00:00+00:00",
+          "note": null
+        },
+        {
+          "slot_id": 2,
+          "fixture_id": 1,
+          "room_id": 2,
+          "room_code": "VA-R2",
+          "room_name": "辩论 B 厅",
+          "start_utc": "2026-12-07T02:00:00+00:00",
+          "end_utc": "2026-12-07T03:00:00+00:00",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "audit_id": 10,
+    "at": "2026-12-07T01:30:00+00:00",
+    "actor": "赛务",
+    "action": "venue_slots_recorded",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 2,
+      "round": 1,
+      "position": 1,
+      "added": [
+        {
+          "slot_id": 3,
+          "fixture_id": 2,
+          "room_id": 2,
+          "room_code": "VA-R2",
+          "room_name": "辩论 B 厅",
+          "start_utc": "2026-12-07T02:00:00+00:00",
+          "end_utc": "2026-12-07T03:00:00+00:00",
+          "note": null
+        },
+        {
+          "slot_id": 4,
+          "fixture_id": 2,
+          "room_id": 3,
+          "room_code": "VA-R3",
+          "room_name": "辩论 C 厅",
+          "start_utc": "2026-12-07T02:00:00+00:00",
+          "end_utc": "2026-12-07T03:00:00+00:00",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "audit_id": 11,
+    "at": "2026-12-07T01:30:00+00:00",
+    "actor": "赛务",
+    "action": "venue_slots_recorded",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 3,
+      "round": 1,
+      "position": 2,
+      "added": [
+        {
+          "slot_id": 5,
+          "fixture_id": 3,
+          "room_id": 3,
+          "room_code": "VA-R3",
+          "room_name": "辩论 C 厅",
+          "start_utc": "2026-12-07T02:00:00+00:00",
+          "end_utc": "2026-12-07T03:00:00+00:00",
+          "note": null
+        },
+        {
+          "slot_id": 6,
+          "fixture_id": 3,
+          "room_id": 1,
+          "room_code": "VA-R1",
+          "room_name": "辩论 A 厅",
+          "start_utc": "2026-12-07T02:00:00+00:00",
+          "end_utc": "2026-12-07T03:00:00+00:00",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "audit_id": 12,
+    "at": "2026-12-07T01:30:00+00:00",
+    "actor": "赛务",
+    "action": "venue_slots_recorded",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 4,
+      "round": 1,
+      "position": 3,
+      "added": [
+        {
+          "slot_id": 7,
+          "fixture_id": 4,
+          "room_id": 1,
+          "room_code": "VA-R1",
+          "room_name": "辩论 A 厅",
+          "start_utc": "2026-12-07T03:00:00+00:00",
+          "end_utc": "2026-12-07T04:00:00+00:00",
+          "note": null
+        },
+        {
+          "slot_id": 8,
+          "fixture_id": 4,
+          "room_id": 2,
+          "room_code": "VA-R2",
+          "room_name": "辩论 B 厅",
+          "start_utc": "2026-12-07T03:00:00+00:00",
+          "end_utc": "2026-12-07T04:00:00+00:00",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "audit_id": 13,
+    "at": "2026-12-07T01:30:00+00:00",
+    "actor": "赛务",
+    "action": "venue_slots_recorded",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 5,
+      "round": 2,
+      "position": 0,
+      "added": [
+        {
+          "slot_id": 9,
+          "fixture_id": 5,
+          "room_id": 2,
+          "room_code": "VA-R2",
+          "room_name": "辩论 B 厅",
+          "start_utc": "2026-12-07T04:00:00+00:00",
+          "end_utc": "2026-12-07T05:00:00+00:00",
+          "note": null
+        },
+        {
+          "slot_id": 10,
+          "fixture_id": 5,
+          "room_id": 1,
+          "room_code": "VA-R1",
+          "room_name": "辩论 A 厅",
+          "start_utc": "2026-12-07T04:00:00+00:00",
+          "end_utc": "2026-12-07T05:00:00+00:00",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "audit_id": 14,
+    "at": "2026-12-07T01:30:00+00:00",
+    "actor": "赛务",
+    "action": "venue_slots_recorded",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 6,
+      "round": 2,
+      "position": 1,
+      "added": [
+        {
+          "slot_id": 11,
+          "fixture_id": 6,
+          "room_id": 3,
+          "room_code": "VA-R3",
+          "room_name": "辩论 C 厅",
+          "start_utc": "2026-12-07T04:00:00+00:00",
+          "end_utc": "2026-12-07T05:00:00+00:00",
+          "note": null
+        },
+        {
+          "slot_id": 12,
+          "fixture_id": 6,
+          "room_id": 2,
+          "room_code": "VA-R2",
+          "room_name": "辩论 B 厅",
+          "start_utc": "2026-12-07T04:00:00+00:00",
+          "end_utc": "2026-12-07T05:00:00+00:00",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "audit_id": 15,
+    "at": "2026-12-07T01:30:00+00:00",
+    "actor": "赛务",
+    "action": "venue_slots_recorded",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 7,
+      "round": 3,
+      "position": 0,
+      "added": [
+        {
+          "slot_id": 13,
+          "fixture_id": 7,
+          "room_id": 1,
+          "room_code": "VA-R1",
+          "room_name": "辩论 A 厅",
+          "start_utc": "2026-12-07T06:00:00+00:00",
+          "end_utc": "2026-12-07T07:00:00+00:00",
+          "note": null
+        },
+        {
+          "slot_id": 14,
+          "fixture_id": 7,
+          "room_id": 3,
+          "room_code": "VA-R3",
+          "room_name": "辩论 C 厅",
+          "start_utc": "2026-12-07T06:00:00+00:00",
+          "end_utc": "2026-12-07T07:00:00+00:00",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "audit_id": 16,
+    "at": "2026-12-07T01:30:00+00:00",
+    "actor": "赛务甲",
+    "action": "venue_schedule_published",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "reason": "publish",
+      "batch_id": "venue-plan-cup1-2026-12-07T01:30:00+00:00",
+      "eligible_count": 7,
+      "scheduled_count": 7,
+      "changed_count": 0,
+      "preserved_count": 0,
+      "pending_count": 0,
+      "changes_vs_pre_closure_total": 0,
+      "optimization": {
+        "nodes": 8,
+        "candidate_checks": 14,
+        "placed": 7,
+        "changes": 0
+      },
+      "placements": [
+        {
+          "fixture_id": 1,
+          "round": 1,
+          "position": 0,
+          "action": "created",
+          "kind": "initial",
+          "changed": true,
+          "reservation_id": 1,
+          "version": 1,
+          "room_code": "VA-R1",
+          "start_utc": "2026-12-07T02:00:00+00:00",
+          "end_utc": "2026-12-07T03:00:00+00:00"
+        },
+        {
+          "fixture_id": 2,
+          "round": 1,
+          "position": 1,
+          "action": "created",
+          "kind": "initial",
+          "changed": true,
+          "reservation_id": 2,
+          "version": 1,
+          "room_code": "VA-R2",
+          "start_utc": "2026-12-07T02:00:00+00:00",
+          "end_utc": "2026-12-07T03:00:00+00:00"
+        },
+        {
+          "fixture_id": 3,
+          "round": 1,
+          "position": 2,
+          "action": "created",
+          "kind": "initial",
+          "changed": true,
+          "reservation_id": 3,
+          "version": 1,
+          "room_code": "VA-R3",
+          "start_utc": "2026-12-07T02:00:00+00:00",
+          "end_utc": "2026-12-07T03:00:00+00:00"
+        },
+        {
+          "fixture_id": 4,
+          "round": 1,
+          "position": 3,
+          "action": "created",
+          "kind": "initial",
+          "changed": true,
+          "reservation_id": 4,
+          "version": 1,
+          "room_code": "VA-R1",
+          "start_utc": "2026-12-07T03:00:00+00:00",
+          "end_utc": "2026-12-07T04:00:00+00:00"
+        },
+        {
+          "fixture_id": 5,
+          "round": 2,
+          "position": 0,
+          "action": "created",
+          "kind": "initial",
+          "changed": true,
+          "reservation_id": 5,
+          "version": 1,
+          "room_code": "VA-R1",
+          "start_utc": "2026-12-07T04:00:00+00:00",
+          "end_utc": "2026-12-07T05:00:00+00:00"
+        },
+        {
+          "fixture_id": 6,
+          "round": 2,
+          "position": 1,
+          "action": "created",
+          "kind": "initial",
+          "changed": true,
+          "reservation_id": 6,
+          "version": 1,
+          "room_code": "VA-R2",
+          "start_utc": "2026-12-07T04:00:00+00:00",
+          "end_utc": "2026-12-07T05:00:00+00:00"
+        },
+        {
+          "fixture_id": 7,
+          "round": 3,
+          "position": 0,
+          "action": "created",
+          "kind": "initial",
+          "changed": true,
+          "reservation_id": 7,
+          "version": 1,
+          "room_code": "VA-R1",
+          "start_utc": "2026-12-07T06:00:00+00:00",
+          "end_utc": "2026-12-07T07:00:00+00:00"
+        }
+      ],
+      "pending": [],
+      "closure_changes": []
+    }
+  },
+  {
+    "audit_id": 17,
+    "at": "2026-12-07T01:30:00+00:00",
+    "actor": "赛务",
+    "action": "venue_schedule_published",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "reason": "publish",
+      "batch_id": "venue-plan-cup1-2026-12-07T01:30:00+00:00",
+      "eligible_count": 7,
+      "scheduled_count": 7,
+      "changed_count": 0,
+      "preserved_count": 7,
+      "pending_count": 0,
+      "changes_vs_pre_closure_total": 0,
+      "optimization": {
+        "nodes": 8,
+        "candidate_checks": 14,
+        "placed": 7,
+        "changes": 0
+      },
+      "placements": [
+        {
+          "fixture_id": 1,
+          "round": 1,
+          "position": 0,
+          "action": "kept",
+          "kind": "initial",
+          "changed": false,
+          "reservation_id": 1,
+          "version": 1,
+          "room_code": "VA-R1",
+          "start_utc": "2026-12-07T02:00:00+00:00",
+          "end_utc": "2026-12-07T03:00:00+00:00"
+        },
+        {
+          "fixture_id": 2,
+          "round": 1,
+          "position": 1,
+          "action": "kept",
+          "kind": "initial",
+          "changed": false,
+          "reservation_id": 2,
+          "version": 1,
+          "room_code": "VA-R2",
+          "start_utc": "2026-12-07T02:00:00+00:00",
+          "end_utc": "2026-12-07T03:00:00+00:00"
+        },
+        {
+          "fixture_id": 3,
+          "round": 1,
+          "position": 2,
+          "action": "kept",
+          "kind": "initial",
+          "changed": false,
+          "reservation_id": 3,
+          "version": 1,
+          "room_code": "VA-R3",
+          "start_utc": "2026-12-07T02:00:00+00:00",
+          "end_utc": "2026-12-07T03:00:00+00:00"
+        },
+        {
+          "fixture_id": 4,
+          "round": 1,
+          "position": 3,
+          "action": "kept",
+          "kind": "initial",
+          "changed": false,
+          "reservation_id": 4,
+          "version": 1,
+          "room_code": "VA-R1",
+          "start_utc": "2026-12-07T03:00:00+00:00",
+          "end_utc": "2026-12-07T04:00:00+00:00"
+        },
+        {
+          "fixture_id": 5,
+          "round": 2,
+          "position": 0,
+          "action": "kept",
+          "kind": "initial",
+          "changed": false,
+          "reservation_id": 5,
+          "version": 1,
+          "room_code": "VA-R1",
+          "start_utc": "2026-12-07T04:00:00+00:00",
+          "end_utc": "2026-12-07T05:00:00+00:00"
+        },
+        {
+          "fixture_id": 6,
+          "round": 2,
+          "position": 1,
+          "action": "kept",
+          "kind": "initial",
+          "changed": false,
+          "reservation_id": 6,
+          "version": 1,
+          "room_code": "VA-R2",
+          "start_utc": "2026-12-07T04:00:00+00:00",
+          "end_utc": "2026-12-07T05:00:00+00:00"
+        },
+        {
+          "fixture_id": 7,
+          "round": 3,
+          "position": 0,
+          "action": "kept",
+          "kind": "initial",
+          "changed": false,
+          "reservation_id": 7,
+          "version": 1,
+          "room_code": "VA-R1",
+          "start_utc": "2026-12-07T06:00:00+00:00",
+          "end_utc": "2026-12-07T07:00:00+00:00"
+        }
+      ],
+      "pending": [],
+      "closure_changes": []
+    }
+  },
+  {
+    "audit_id": 20,
+    "at": "2026-12-07T02:02:00+00:00",
+    "actor": "现场放行员",
+    "action": "venue_fixture_opened",
+    "debate_id": 3,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 1,
+      "round": 1,
+      "position": 0,
+      "debate_id": 3,
+      "link_id": 2,
+      "reservation_id": 1,
+      "version": 1,
+      "room_id": 1,
+      "room_code": "VA-R1",
+      "start_utc": "2026-12-07T02:00:00+00:00",
+      "end_utc": "2026-12-07T03:00:00+00:00",
+      "opened_by": "现场放行员"
+    }
+  },
+  {
+    "audit_id": 25,
+    "at": "2026-12-07T02:02:00+00:00",
+    "actor": "场务老周",
+    "action": "venue_room_cleared",
+    "debate_id": 3,
+    "detail": {
+      "reservation_id": 1,
+      "fixture_id": 1,
+      "cup_id": 1,
+      "room_id": 1,
+      "debate_id": 3,
+      "cleared_at": "2026-12-07T02:02:00+00:00",
+      "cleared_by": "场务老周",
+      "note": null
+    }
+  },
+  {
+    "audit_id": 28,
+    "at": "2026-12-07T02:02:00+00:00",
+    "actor": "现场放行员",
+    "action": "venue_fixture_opened",
+    "debate_id": 4,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 2,
+      "round": 1,
+      "position": 1,
+      "debate_id": 4,
+      "link_id": 3,
+      "reservation_id": 2,
+      "version": 1,
+      "room_id": 2,
+      "room_code": "VA-R2",
+      "start_utc": "2026-12-07T02:00:00+00:00",
+      "end_utc": "2026-12-07T03:00:00+00:00",
+      "opened_by": "现场放行员"
+    }
+  },
+  {
+    "audit_id": 33,
+    "at": "2026-12-07T02:02:00+00:00",
+    "actor": "场务老周",
+    "action": "venue_room_cleared",
+    "debate_id": 4,
+    "detail": {
+      "reservation_id": 2,
+      "fixture_id": 2,
+      "cup_id": 1,
+      "room_id": 2,
+      "debate_id": 4,
+      "cleared_at": "2026-12-07T02:02:00+00:00",
+      "cleared_by": "场务老周",
+      "note": null
+    }
+  },
+  {
+    "audit_id": 36,
+    "at": "2026-12-07T02:02:00+00:00",
+    "actor": "现场放行员",
+    "action": "venue_fixture_opened",
+    "debate_id": 5,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 3,
+      "round": 1,
+      "position": 2,
+      "debate_id": 5,
+      "link_id": 4,
+      "reservation_id": 3,
+      "version": 1,
+      "room_id": 3,
+      "room_code": "VA-R3",
+      "start_utc": "2026-12-07T02:00:00+00:00",
+      "end_utc": "2026-12-07T03:00:00+00:00",
+      "opened_by": "现场放行员"
+    }
+  },
+  {
+    "audit_id": 41,
+    "at": "2026-12-07T02:02:00+00:00",
+    "actor": "场务老周",
+    "action": "venue_room_cleared",
+    "debate_id": 5,
+    "detail": {
+      "reservation_id": 3,
+      "fixture_id": 3,
+      "cup_id": 1,
+      "room_id": 3,
+      "debate_id": 5,
+      "cleared_at": "2026-12-07T02:02:00+00:00",
+      "cleared_by": "场务老周",
+      "note": null
+    }
+  },
+  {
+    "audit_id": 44,
+    "at": "2026-12-07T03:02:00+00:00",
+    "actor": "现场放行员",
+    "action": "venue_fixture_opened",
+    "debate_id": 6,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 4,
+      "round": 1,
+      "position": 3,
+      "debate_id": 6,
+      "link_id": 5,
+      "reservation_id": 4,
+      "version": 1,
+      "room_id": 1,
+      "room_code": "VA-R1",
+      "start_utc": "2026-12-07T03:00:00+00:00",
+      "end_utc": "2026-12-07T04:00:00+00:00",
+      "opened_by": "现场放行员"
+    }
+  },
+  {
+    "audit_id": 49,
+    "at": "2026-12-07T03:02:00+00:00",
+    "actor": "场务老周",
+    "action": "venue_room_cleared",
+    "debate_id": 6,
+    "detail": {
+      "reservation_id": 4,
+      "fixture_id": 4,
+      "cup_id": 1,
+      "room_id": 1,
+      "debate_id": 6,
+      "cleared_at": "2026-12-07T03:02:00+00:00",
+      "cleared_by": "场务老周",
+      "note": null
+    }
+  },
+  {
+    "audit_id": 52,
+    "at": "2026-12-07T04:02:00+00:00",
+    "actor": "现场放行员",
+    "action": "venue_fixture_opened",
+    "debate_id": 7,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 5,
+      "round": 2,
+      "position": 0,
+      "debate_id": 7,
+      "link_id": 6,
+      "reservation_id": 5,
+      "version": 1,
+      "room_id": 1,
+      "room_code": "VA-R1",
+      "start_utc": "2026-12-07T04:00:00+00:00",
+      "end_utc": "2026-12-07T05:00:00+00:00",
+      "opened_by": "现场放行员"
+    }
+  },
+  {
+    "audit_id": 57,
+    "at": "2026-12-07T04:02:00+00:00",
+    "actor": "场务老周",
+    "action": "venue_room_cleared",
+    "debate_id": 7,
+    "detail": {
+      "reservation_id": 5,
+      "fixture_id": 5,
+      "cup_id": 1,
+      "room_id": 1,
+      "debate_id": 7,
+      "cleared_at": "2026-12-07T04:02:00+00:00",
+      "cleared_by": "场务老周",
+      "note": null
+    }
+  },
+  {
+    "audit_id": 60,
+    "at": "2026-12-07T04:02:00+00:00",
+    "actor": "现场放行员",
+    "action": "venue_fixture_opened",
+    "debate_id": 8,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 6,
+      "round": 2,
+      "position": 1,
+      "debate_id": 8,
+      "link_id": 7,
+      "reservation_id": 6,
+      "version": 1,
+      "room_id": 2,
+      "room_code": "VA-R2",
+      "start_utc": "2026-12-07T04:00:00+00:00",
+      "end_utc": "2026-12-07T05:00:00+00:00",
+      "opened_by": "现场放行员"
+    }
+  },
+  {
+    "audit_id": 65,
+    "at": "2026-12-07T04:02:00+00:00",
+    "actor": "场务老周",
+    "action": "venue_room_cleared",
+    "debate_id": 8,
+    "detail": {
+      "reservation_id": 6,
+      "fixture_id": 6,
+      "cup_id": 1,
+      "room_id": 2,
+      "debate_id": 8,
+      "cleared_at": "2026-12-07T04:02:00+00:00",
+      "cleared_by": "场务老周",
+      "note": null
+    }
+  },
+  {
+    "audit_id": 66,
+    "at": "2026-12-07T04:02:00+00:00",
+    "actor": "封场登记员",
+    "action": "venue_closure_registered",
+    "debate_id": null,
+    "detail": {
+      "closure_id": 1,
+      "room_id": 1,
+      "room_code": "VA-R1",
+      "start_utc": "2026-12-07T06:00:00+00:00",
+      "end_utc": "2026-12-07T07:00:00+00:00",
+      "reason": "决赛厅临时封场（空调检修）",
+      "impacted": [
+        {
+          "reservation_id": 7,
+          "cup_id": 1,
+          "fixture_id": 7,
+          "room_id": 1,
+          "room_code": "VA-R1",
+          "start_utc": "2026-12-07T06:00:00+00:00",
+          "end_utc": "2026-12-07T07:00:00+00:00",
+          "version": 1,
+          "notified_at": "2026-12-07T01:30:00+00:00"
+        }
+      ],
+      "cup_ids": [
+        1
+      ]
+    }
+  },
+  {
+    "audit_id": 68,
+    "at": "2026-12-07T06:05:00+00:00",
+    "actor": "赛务乙（封场修订）",
+    "action": "venue_schedule_published",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "reason": "revision",
+      "batch_id": "venue-plan-cup1-2026-12-07T06:05:00+00:00",
+      "eligible_count": 1,
+      "scheduled_count": 1,
+      "changed_count": 1,
+      "preserved_count": 0,
+      "pending_count": 0,
+      "changes_vs_pre_closure_total": 1,
+      "optimization": {
+        "nodes": 3,
+        "candidate_checks": 2,
+        "placed": 1,
+        "changes": 1
+      },
+      "placements": [
+        {
+          "fixture_id": 7,
+          "round": 3,
+          "position": 0,
+          "action": "moved",
+          "kind": "initial",
+          "changed": true,
+          "reservation_id": 8,
+          "version": 2,
+          "room_code": "VA-R3",
+          "start_utc": "2026-12-07T06:00:00+00:00",
+          "end_utc": "2026-12-07T07:00:00+00:00"
+        }
+      ],
+      "pending": [],
+      "closure_changes": [
+        {
+          "closure_id": 1,
+          "room_code": "VA-R1",
+          "affected_count": 1,
+          "changed_since_closure": 1
+        }
+      ]
+    }
+  },
+  {
+    "audit_id": 71,
+    "at": "2026-12-07T06:02:00+00:00",
+    "actor": "现场放行员",
+    "action": "venue_fixture_opened",
+    "debate_id": 10,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 7,
+      "round": 3,
+      "position": 0,
+      "debate_id": 10,
+      "link_id": 8,
+      "reservation_id": 8,
+      "version": 2,
+      "room_id": 3,
+      "room_code": "VA-R3",
+      "start_utc": "2026-12-07T06:00:00+00:00",
+      "end_utc": "2026-12-07T07:00:00+00:00",
+      "opened_by": "现场放行员"
+    }
+  },
+  {
+    "audit_id": 92,
+    "at": "2026-12-07T06:02:00+00:00",
+    "actor": "赛务",
+    "action": "venue_slots_recorded",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 7,
+      "round": 3,
+      "position": 0,
+      "added": [
+        {
+          "slot_id": 20,
+          "fixture_id": 7,
+          "room_id": 3,
+          "room_code": "VA-R3",
+          "room_name": "辩论 C 厅",
+          "start_utc": "2026-12-07T13:00:00+00:00",
+          "end_utc": "2026-12-07T14:00:00+00:00",
+          "note": null
+        }
+      ]
+    }
+  },
+  {
+    "audit_id": 93,
+    "at": "2026-12-07T06:02:00+00:00",
+    "actor": "赛务",
+    "action": "venue_schedule_published",
+    "debate_id": null,
+    "detail": {
+      "cup_id": 1,
+      "reason": "revision",
+      "batch_id": "venue-plan-cup1-2026-12-07T06:02:00+00:00",
+      "eligible_count": 1,
+      "scheduled_count": 1,
+      "changed_count": 1,
+      "preserved_count": 0,
+      "pending_count": 0,
+      "changes_vs_pre_closure_total": 1,
+      "optimization": {
+        "nodes": 3,
+        "candidate_checks": 3,
+        "placed": 1,
+        "changes": 1
+      },
+      "placements": [
+        {
+          "fixture_id": 7,
+          "round": 3,
+          "position": 0,
+          "action": "replayed",
+          "kind": "replay",
+          "changed": true,
+          "reservation_id": 12,
+          "version": 3,
+          "room_code": "VA-R3",
+          "start_utc": "2026-12-07T13:00:00+00:00",
+          "end_utc": "2026-12-07T14:00:00+00:00"
+        }
+      ],
+      "pending": [],
+      "closure_changes": [
+        {
+          "closure_id": 1,
+          "room_code": "VA-R1",
+          "affected_count": 1,
+          "changed_since_closure": 1
+        }
+      ]
+    }
+  },
+  {
+    "audit_id": 95,
+    "at": "2026-12-07T13:05:00+00:00",
+    "actor": "场务老周",
+    "action": "venue_room_cleared",
+    "debate_id": 10,
+    "detail": {
+      "reservation_id": 8,
+      "fixture_id": 7,
+      "cup_id": 1,
+      "room_id": 3,
+      "debate_id": 10,
+      "cleared_at": "2026-12-07T13:05:00+00:00",
+      "cleared_by": "场务老周",
+      "note": null
+    }
+  },
+  {
+    "audit_id": 97,
+    "at": "2026-12-07T13:05:00+00:00",
+    "actor": "现场放行员",
+    "action": "venue_fixture_opened",
+    "debate_id": 11,
+    "detail": {
+      "cup_id": 1,
+      "fixture_id": 7,
+      "round": 3,
+      "position": 0,
+      "debate_id": 11,
+      "link_id": 9,
+      "reservation_id": 12,
+      "version": 3,
+      "room_id": 3,
+      "room_code": "VA-R3",
+      "start_utc": "2026-12-07T13:00:00+00:00",
+      "end_utc": "2026-12-07T14:00:00+00:00",
+      "opened_by": "现场放行员"
+    }
+  },
+  {
+    "audit_id": 102,
+    "at": "2026-12-07T13:05:00+00:00",
+    "actor": "场务老周",
+    "action": "venue_room_cleared",
+    "debate_id": 11,
+    "detail": {
+      "reservation_id": 12,
+      "fixture_id": 7,
+      "cup_id": 1,
+      "room_id": 3,
+      "debate_id": 11,
+      "cleared_at": "2026-12-07T13:05:00+00:00",
+      "cleared_by": "场务老周",
+      "note": null
+    }
+  }
+]

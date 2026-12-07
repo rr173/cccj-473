@@ -1,0 +1,107 @@
+{
+  "cup_id": 1,
+  "reason": "revision",
+  "at": "2026-12-07T06:05:00+00:00",
+  "actor": "赛务乙（封场修订）",
+  "batch_id": "venue-plan-cup1-2026-12-07T06:05:00+00:00",
+  "eligible_count": 1,
+  "scheduled_count": 1,
+  "new_notification_count": 1,
+  "preserved_count": 0,
+  "changed_count": 1,
+  "new_count": 0,
+  "pending_count": 0,
+  "placements": [
+    {
+      "fixture_id": 7,
+      "round": 3,
+      "position": 0,
+      "action": "moved",
+      "kind": "initial",
+      "changed": true,
+      "reservation_id": 8,
+      "version": 2,
+      "slot_id": 14,
+      "room_id": 3,
+      "room_code": "VA-R3",
+      "room_name": "辩论 C 厅",
+      "start_utc": "2026-12-07T06:00:00+00:00",
+      "end_utc": "2026-12-07T07:00:00+00:00",
+      "previous": {
+        "reservation_id": 7,
+        "version": 1,
+        "room_id": 1,
+        "start_utc": "2026-12-07T06:00:00+00:00",
+        "end_utc": "2026-12-07T07:00:00+00:00",
+        "state": "notified"
+      }
+    }
+  ],
+  "pending": [],
+  "optimization": {
+    "nodes": 3,
+    "candidate_checks": 2,
+    "placed": 1,
+    "changes": 1
+  },
+  "closure_changes": [
+    {
+      "closure_id": 1,
+      "room_id": 1,
+      "room_code": "VA-R1",
+      "room_name": "辩论 A 厅",
+      "start_utc": "2026-12-07T06:00:00+00:00",
+      "end_utc": "2026-12-07T07:00:00+00:00",
+      "reason": "决赛厅临时封场（空调检修）",
+      "affected_count": 1,
+      "changed_since_closure": 1,
+      "items": [
+        {
+          "fixture_id": 7,
+          "pre_closure_notification": {
+            "reservation_id": 7,
+            "cup_id": 1,
+            "fixture_id": 7,
+            "room_id": 1,
+            "room_code": "VA-R1",
+            "start_utc": "2026-12-07T06:00:00+00:00",
+            "end_utc": "2026-12-07T07:00:00+00:00",
+            "version": 1,
+            "notified_at": "2026-12-07T01:30:00+00:00"
+          },
+          "current_notification": {
+            "reservation_id": 8,
+            "cup_id": 1,
+            "fixture_id": 7,
+            "slot_id": 14,
+            "room_id": 3,
+            "room_code": "VA-R3",
+            "room_name": "辩论 C 厅",
+            "start_utc": "2026-12-07T06:00:00+00:00",
+            "end_utc": "2026-12-07T07:00:00+00:00",
+            "version": 2,
+            "state": "notified",
+            "phase": "notified",
+            "is_current": true,
+            "notified_at": "2026-12-07T06:05:00+00:00",
+            "notified_by": "赛务乙（封场修订）",
+            "plan_batch_id": "venue-plan-cup1-2026-12-07T06:05:00+00:00",
+            "change_from_reservation_id": 7,
+            "debate_id": null,
+            "link_id": null,
+            "opened_at": null,
+            "opened_by": null,
+            "cleared_at": null,
+            "cleared_by": null,
+            "clear_note": null,
+            "closure_blocked": false,
+            "within_window": true,
+            "bucket": "latest"
+          },
+          "changed_since_closure": true
+        }
+      ]
+    }
+  ],
+  "changes_vs_pre_closure_total": 1
+}

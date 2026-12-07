@@ -11,6 +11,7 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
 from .assignment import solve_assignment
 from .cup import CupMixin, score_fingerprint
+from .venue import VenueMixin
 from .errors import (
     AssignmentImpossible,
     ConflictError,
@@ -28,15 +29,24 @@ def default_clock() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-class LeagueService(CupMixin):
+class LeagueService(VenueMixin, CupMixin):
     def __init__(self, db_path: str = ":memory:", clock: Optional[Callable[[], str]] = None):
         self.db_path = str(db_path)
         self.clock = clock or default_clock
         if self.db_path != ":memory:":
             Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
-        self.conn = sqlite3.connect(self.db_path)
+        # 30s 忙等：赛务与场务用独立连接并发办理时，写锁竞争由 SQLite 串行化重试，
+        # 而不是立刻抛 database is locked。
+        self.conn = sqlite3.connect(self.db_path, timeout=30.0)
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
+        self.conn.execute("PRAGMA busy_timeout = 30000")
+        if self.db_path != ":memory:":
+            try:
+                # WAL 让多连接“一边查一边写”更平滑；写事务仍由 BEGIN IMMEDIATE 串行化。
+                self.conn.execute("PRAGMA journal_mode = WAL")
+            except sqlite3.DatabaseError:
+                pass
         init_schema(self.conn)
 
     def close(self) -> None:
