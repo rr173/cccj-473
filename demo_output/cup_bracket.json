@@ -1,0 +1,875 @@
+{
+  "cup_id": 1,
+  "code": "CUP-2026",
+  "name": "2026 校际淘汰杯",
+  "team_count": 8,
+  "created_at": "2026-12-07T09:00:00+08:00",
+  "entrants": [
+    {
+      "position": 0,
+      "school_id": 1,
+      "school_code": "SCH01",
+      "school_name": "市第一中学"
+    },
+    {
+      "position": 1,
+      "school_id": 2,
+      "school_code": "SCH02",
+      "school_name": "市第二中学"
+    },
+    {
+      "position": 2,
+      "school_id": 3,
+      "school_code": "SCH03",
+      "school_name": "市第三中学"
+    },
+    {
+      "position": 3,
+      "school_id": 4,
+      "school_code": "SCH04",
+      "school_name": "市第四中学"
+    },
+    {
+      "position": 4,
+      "school_id": 5,
+      "school_code": "SCH05",
+      "school_name": "市第五中学"
+    },
+    {
+      "position": 5,
+      "school_id": 6,
+      "school_code": "SCH06",
+      "school_name": "市第六中学"
+    },
+    {
+      "position": 6,
+      "school_id": 7,
+      "school_code": "SCH07",
+      "school_name": "市第七中学"
+    },
+    {
+      "position": 7,
+      "school_id": 8,
+      "school_code": "SCH08",
+      "school_name": "市第八中学"
+    }
+  ],
+  "champion": {
+    "school_id": 3,
+    "school_code": "SCH03",
+    "school_name": "市第三中学",
+    "adoption_id": 10,
+    "seal_no": 1,
+    "final_fixture_id": 7
+  },
+  "rounds": [
+    {
+      "round_no": 1,
+      "fixtures": [
+        {
+          "fixture_id": 1,
+          "cup_id": 1,
+          "round": 1,
+          "position": 0,
+          "state": "decided",
+          "can_open": false,
+          "blocker": null,
+          "slots": {
+            "A": {
+              "source": "entrant",
+              "entrant_position": 0,
+              "school_id": 1,
+              "school_code": "SCH01",
+              "school_name": "市第一中学"
+            },
+            "B": {
+              "source": "entrant",
+              "entrant_position": 1,
+              "school_id": 2,
+              "school_code": "SCH02",
+              "school_name": "市第二中学"
+            }
+          },
+          "available_schools": [
+            {
+              "slot": "A",
+              "source": "entrant",
+              "entrant_position": 0,
+              "school_id": 1,
+              "school_code": "SCH01",
+              "school_name": "市第一中学"
+            },
+            {
+              "slot": "B",
+              "source": "entrant",
+              "entrant_position": 1,
+              "school_id": 2,
+              "school_code": "SCH02",
+              "school_name": "市第二中学"
+            }
+          ],
+          "active_debate_id": 1,
+          "debates": [
+            {
+              "link_id": 1,
+              "debate_id": 1,
+              "status": "active",
+              "attached_at": "2026-12-07T09:10:00+08:00",
+              "withdrawn_at": null,
+              "withdraw_reason": null,
+              "slot_a_school_id": 1,
+              "slot_b_school_id": 2,
+              "debate_code": "M-01",
+              "debate_title": "杯赛实辩 M-01"
+            }
+          ],
+          "current_adoption": {
+            "adoption_id": 1,
+            "debate_id": 1,
+            "seal_id": 1,
+            "seal_no": 1,
+            "winner_side": "A",
+            "winner_school_id": 1,
+            "winner_school_code": "SCH01",
+            "winner_school_name": "市第一中学",
+            "winner_entrant_position": 0,
+            "adopted_at": "2026-12-07T09:28:00+08:00",
+            "state": "effective",
+            "effective": true,
+            "open_suspension_ids": [],
+            "replaced_by_adoption_id": null
+          },
+          "adoption_history": [
+            {
+              "adoption_id": 1,
+              "debate_id": 1,
+              "seal_id": 1,
+              "seal_no": 1,
+              "winner_side": "A",
+              "winner_school_id": 1,
+              "winner_school_code": "SCH01",
+              "winner_school_name": "市第一中学",
+              "winner_entrant_position": 0,
+              "adopted_at": "2026-12-07T09:28:00+08:00",
+              "state": "effective",
+              "effective": true
+            }
+          ],
+          "suspensions": [],
+          "replay_required": false,
+          "replay_reasons": []
+        },
+        {
+          "fixture_id": 2,
+          "cup_id": 1,
+          "round": 1,
+          "position": 1,
+          "state": "decided",
+          "can_open": false,
+          "blocker": null,
+          "slots": {
+            "A": {
+              "source": "entrant",
+              "entrant_position": 2,
+              "school_id": 3,
+              "school_code": "SCH03",
+              "school_name": "市第三中学"
+            },
+            "B": {
+              "source": "entrant",
+              "entrant_position": 3,
+              "school_id": 4,
+              "school_code": "SCH04",
+              "school_name": "市第四中学"
+            }
+          },
+          "available_schools": [
+            {
+              "slot": "A",
+              "source": "entrant",
+              "entrant_position": 2,
+              "school_id": 3,
+              "school_code": "SCH03",
+              "school_name": "市第三中学"
+            },
+            {
+              "slot": "B",
+              "source": "entrant",
+              "entrant_position": 3,
+              "school_id": 4,
+              "school_code": "SCH04",
+              "school_name": "市第四中学"
+            }
+          ],
+          "active_debate_id": 2,
+          "debates": [
+            {
+              "link_id": 2,
+              "debate_id": 2,
+              "status": "active",
+              "attached_at": "2026-12-07T09:38:00+08:00",
+              "withdrawn_at": null,
+              "withdraw_reason": null,
+              "slot_a_school_id": 3,
+              "slot_b_school_id": 4,
+              "debate_code": "M-02",
+              "debate_title": "杯赛实辩 M-02"
+            }
+          ],
+          "current_adoption": {
+            "adoption_id": 2,
+            "debate_id": 2,
+            "seal_id": 2,
+            "seal_no": 1,
+            "winner_side": "A",
+            "winner_school_id": 3,
+            "winner_school_code": "SCH03",
+            "winner_school_name": "市第三中学",
+            "winner_entrant_position": 2,
+            "adopted_at": "2026-12-07T09:56:00+08:00",
+            "state": "effective",
+            "effective": true,
+            "open_suspension_ids": [],
+            "replaced_by_adoption_id": null
+          },
+          "adoption_history": [
+            {
+              "adoption_id": 2,
+              "debate_id": 2,
+              "seal_id": 2,
+              "seal_no": 1,
+              "winner_side": "A",
+              "winner_school_id": 3,
+              "winner_school_code": "SCH03",
+              "winner_school_name": "市第三中学",
+              "winner_entrant_position": 2,
+              "adopted_at": "2026-12-07T09:56:00+08:00",
+              "state": "effective",
+              "effective": true
+            }
+          ],
+          "suspensions": [],
+          "replay_required": false,
+          "replay_reasons": []
+        },
+        {
+          "fixture_id": 3,
+          "cup_id": 1,
+          "round": 1,
+          "position": 2,
+          "state": "decided",
+          "can_open": false,
+          "blocker": null,
+          "slots": {
+            "A": {
+              "source": "entrant",
+              "entrant_position": 4,
+              "school_id": 5,
+              "school_code": "SCH05",
+              "school_name": "市第五中学"
+            },
+            "B": {
+              "source": "entrant",
+              "entrant_position": 5,
+              "school_id": 6,
+              "school_code": "SCH06",
+              "school_name": "市第六中学"
+            }
+          },
+          "available_schools": [
+            {
+              "slot": "A",
+              "source": "entrant",
+              "entrant_position": 4,
+              "school_id": 5,
+              "school_code": "SCH05",
+              "school_name": "市第五中学"
+            },
+            {
+              "slot": "B",
+              "source": "entrant",
+              "entrant_position": 5,
+              "school_id": 6,
+              "school_code": "SCH06",
+              "school_name": "市第六中学"
+            }
+          ],
+          "active_debate_id": 3,
+          "debates": [
+            {
+              "link_id": 3,
+              "debate_id": 3,
+              "status": "active",
+              "attached_at": "2026-12-07T10:06:00+08:00",
+              "withdrawn_at": null,
+              "withdraw_reason": null,
+              "slot_a_school_id": 5,
+              "slot_b_school_id": 6,
+              "debate_code": "M-03",
+              "debate_title": "杯赛实辩 M-03"
+            }
+          ],
+          "current_adoption": {
+            "adoption_id": 3,
+            "debate_id": 3,
+            "seal_id": 3,
+            "seal_no": 1,
+            "winner_side": "A",
+            "winner_school_id": 5,
+            "winner_school_code": "SCH05",
+            "winner_school_name": "市第五中学",
+            "winner_entrant_position": 4,
+            "adopted_at": "2026-12-07T10:24:00+08:00",
+            "state": "effective",
+            "effective": true,
+            "open_suspension_ids": [],
+            "replaced_by_adoption_id": null
+          },
+          "adoption_history": [
+            {
+              "adoption_id": 3,
+              "debate_id": 3,
+              "seal_id": 3,
+              "seal_no": 1,
+              "winner_side": "A",
+              "winner_school_id": 5,
+              "winner_school_code": "SCH05",
+              "winner_school_name": "市第五中学",
+              "winner_entrant_position": 4,
+              "adopted_at": "2026-12-07T10:24:00+08:00",
+              "state": "effective",
+              "effective": true
+            }
+          ],
+          "suspensions": [],
+          "replay_required": false,
+          "replay_reasons": []
+        },
+        {
+          "fixture_id": 4,
+          "cup_id": 1,
+          "round": 1,
+          "position": 3,
+          "state": "decided",
+          "can_open": false,
+          "blocker": null,
+          "slots": {
+            "A": {
+              "source": "entrant",
+              "entrant_position": 6,
+              "school_id": 7,
+              "school_code": "SCH07",
+              "school_name": "市第七中学"
+            },
+            "B": {
+              "source": "entrant",
+              "entrant_position": 7,
+              "school_id": 8,
+              "school_code": "SCH08",
+              "school_name": "市第八中学"
+            }
+          },
+          "available_schools": [
+            {
+              "slot": "A",
+              "source": "entrant",
+              "entrant_position": 6,
+              "school_id": 7,
+              "school_code": "SCH07",
+              "school_name": "市第七中学"
+            },
+            {
+              "slot": "B",
+              "source": "entrant",
+              "entrant_position": 7,
+              "school_id": 8,
+              "school_code": "SCH08",
+              "school_name": "市第八中学"
+            }
+          ],
+          "active_debate_id": 4,
+          "debates": [
+            {
+              "link_id": 4,
+              "debate_id": 4,
+              "status": "active",
+              "attached_at": "2026-12-07T10:34:00+08:00",
+              "withdrawn_at": null,
+              "withdraw_reason": null,
+              "slot_a_school_id": 7,
+              "slot_b_school_id": 8,
+              "debate_code": "M-04",
+              "debate_title": "杯赛实辩 M-04"
+            }
+          ],
+          "current_adoption": {
+            "adoption_id": 4,
+            "debate_id": 4,
+            "seal_id": 4,
+            "seal_no": 1,
+            "winner_side": "A",
+            "winner_school_id": 7,
+            "winner_school_code": "SCH07",
+            "winner_school_name": "市第七中学",
+            "winner_entrant_position": 6,
+            "adopted_at": "2026-12-07T10:52:00+08:00",
+            "state": "effective",
+            "effective": true,
+            "open_suspension_ids": [],
+            "replaced_by_adoption_id": null
+          },
+          "adoption_history": [
+            {
+              "adoption_id": 4,
+              "debate_id": 4,
+              "seal_id": 4,
+              "seal_no": 1,
+              "winner_side": "A",
+              "winner_school_id": 7,
+              "winner_school_code": "SCH07",
+              "winner_school_name": "市第七中学",
+              "winner_entrant_position": 6,
+              "adopted_at": "2026-12-07T10:52:00+08:00",
+              "state": "effective",
+              "effective": true
+            }
+          ],
+          "suspensions": [],
+          "replay_required": false,
+          "replay_reasons": []
+        }
+      ]
+    },
+    {
+      "round_no": 2,
+      "fixtures": [
+        {
+          "fixture_id": 5,
+          "cup_id": 1,
+          "round": 2,
+          "position": 0,
+          "state": "decided",
+          "can_open": false,
+          "blocker": null,
+          "slots": {
+            "A": {
+              "source": "fixture_winner",
+              "from_fixture_id": 1,
+              "from_round": 1,
+              "from_position": 0,
+              "from_adoption_id": 1,
+              "school_id": 1,
+              "school_code": "SCH01",
+              "school_name": "市第一中学"
+            },
+            "B": {
+              "source": "fixture_winner",
+              "from_fixture_id": 2,
+              "from_round": 1,
+              "from_position": 1,
+              "from_adoption_id": 2,
+              "school_id": 3,
+              "school_code": "SCH03",
+              "school_name": "市第三中学"
+            }
+          },
+          "available_schools": [
+            {
+              "slot": "A",
+              "source": "fixture_winner",
+              "from_fixture_id": 1,
+              "from_round": 1,
+              "from_position": 0,
+              "from_adoption_id": 1,
+              "school_id": 1,
+              "school_code": "SCH01",
+              "school_name": "市第一中学"
+            },
+            {
+              "slot": "B",
+              "source": "fixture_winner",
+              "from_fixture_id": 2,
+              "from_round": 1,
+              "from_position": 1,
+              "from_adoption_id": 2,
+              "school_id": 3,
+              "school_code": "SCH03",
+              "school_name": "市第三中学"
+            }
+          ],
+          "active_debate_id": 6,
+          "debates": [
+            {
+              "link_id": 5,
+              "debate_id": 6,
+              "status": "active",
+              "attached_at": "2026-12-07T11:10:00+08:00",
+              "withdrawn_at": null,
+              "withdraw_reason": null,
+              "slot_a_school_id": 1,
+              "slot_b_school_id": 3,
+              "debate_code": "M-06",
+              "debate_title": "杯赛实辩 M-06"
+            }
+          ],
+          "current_adoption": {
+            "adoption_id": 9,
+            "debate_id": 6,
+            "seal_id": 9,
+            "seal_no": 2,
+            "winner_side": "B",
+            "winner_school_id": 3,
+            "winner_school_code": "SCH03",
+            "winner_school_name": "市第三中学",
+            "winner_entrant_position": 2,
+            "adopted_at": "2026-12-07T13:02:00+08:00",
+            "state": "effective",
+            "effective": true,
+            "open_suspension_ids": [],
+            "replaced_by_adoption_id": null
+          },
+          "adoption_history": [
+            {
+              "adoption_id": 5,
+              "debate_id": 6,
+              "seal_id": 5,
+              "seal_no": 1,
+              "winner_side": "A",
+              "winner_school_id": 1,
+              "winner_school_code": "SCH01",
+              "winner_school_name": "市第一中学",
+              "winner_entrant_position": 0,
+              "adopted_at": "2026-12-07T11:28:00+08:00",
+              "state": "superseded_winner_changed",
+              "effective": false
+            },
+            {
+              "adoption_id": 9,
+              "debate_id": 6,
+              "seal_id": 9,
+              "seal_no": 2,
+              "winner_side": "B",
+              "winner_school_id": 3,
+              "winner_school_code": "SCH03",
+              "winner_school_name": "市第三中学",
+              "winner_entrant_position": 2,
+              "adopted_at": "2026-12-07T13:02:00+08:00",
+              "state": "effective",
+              "effective": true
+            }
+          ],
+          "suspensions": [],
+          "replay_required": false,
+          "replay_reasons": []
+        },
+        {
+          "fixture_id": 6,
+          "cup_id": 1,
+          "round": 2,
+          "position": 1,
+          "state": "decided",
+          "can_open": false,
+          "blocker": null,
+          "slots": {
+            "A": {
+              "source": "fixture_winner",
+              "from_fixture_id": 3,
+              "from_round": 1,
+              "from_position": 2,
+              "from_adoption_id": 3,
+              "school_id": 5,
+              "school_code": "SCH05",
+              "school_name": "市第五中学"
+            },
+            "B": {
+              "source": "fixture_winner",
+              "from_fixture_id": 4,
+              "from_round": 1,
+              "from_position": 3,
+              "from_adoption_id": 4,
+              "school_id": 7,
+              "school_code": "SCH07",
+              "school_name": "市第七中学"
+            }
+          },
+          "available_schools": [
+            {
+              "slot": "A",
+              "source": "fixture_winner",
+              "from_fixture_id": 3,
+              "from_round": 1,
+              "from_position": 2,
+              "from_adoption_id": 3,
+              "school_id": 5,
+              "school_code": "SCH05",
+              "school_name": "市第五中学"
+            },
+            {
+              "slot": "B",
+              "source": "fixture_winner",
+              "from_fixture_id": 4,
+              "from_round": 1,
+              "from_position": 3,
+              "from_adoption_id": 4,
+              "school_id": 7,
+              "school_code": "SCH07",
+              "school_name": "市第七中学"
+            }
+          ],
+          "active_debate_id": 7,
+          "debates": [
+            {
+              "link_id": 6,
+              "debate_id": 7,
+              "status": "active",
+              "attached_at": "2026-12-07T11:38:00+08:00",
+              "withdrawn_at": null,
+              "withdraw_reason": null,
+              "slot_a_school_id": 5,
+              "slot_b_school_id": 7,
+              "debate_code": "M-07",
+              "debate_title": "杯赛实辩 M-07"
+            }
+          ],
+          "current_adoption": {
+            "adoption_id": 11,
+            "debate_id": 7,
+            "seal_id": 11,
+            "seal_no": 2,
+            "winner_side": "A",
+            "winner_school_id": 5,
+            "winner_school_code": "SCH05",
+            "winner_school_name": "市第五中学",
+            "winner_entrant_position": 4,
+            "adopted_at": "2026-12-07T13:52:00+08:00",
+            "state": "effective",
+            "effective": true,
+            "open_suspension_ids": [],
+            "replaced_by_adoption_id": null
+          },
+          "adoption_history": [
+            {
+              "adoption_id": 6,
+              "debate_id": 7,
+              "seal_id": 6,
+              "seal_no": 1,
+              "winner_side": "A",
+              "winner_school_id": 5,
+              "winner_school_code": "SCH05",
+              "winner_school_name": "市第五中学",
+              "winner_entrant_position": 4,
+              "adopted_at": "2026-12-07T11:56:00+08:00",
+              "state": "restored_same_winner",
+              "effective": false
+            },
+            {
+              "adoption_id": 11,
+              "debate_id": 7,
+              "seal_id": 11,
+              "seal_no": 2,
+              "winner_side": "A",
+              "winner_school_id": 5,
+              "winner_school_code": "SCH05",
+              "winner_school_name": "市第五中学",
+              "winner_entrant_position": 4,
+              "adopted_at": "2026-12-07T13:52:00+08:00",
+              "state": "effective",
+              "effective": true
+            }
+          ],
+          "suspensions": [],
+          "replay_required": false,
+          "replay_reasons": []
+        }
+      ]
+    },
+    {
+      "round_no": 3,
+      "fixtures": [
+        {
+          "fixture_id": 7,
+          "cup_id": 1,
+          "round": 3,
+          "position": 0,
+          "state": "decided",
+          "can_open": false,
+          "blocker": null,
+          "slots": {
+            "A": {
+              "source": "fixture_winner",
+              "from_fixture_id": 5,
+              "from_round": 2,
+              "from_position": 0,
+              "from_adoption_id": 9,
+              "school_id": 3,
+              "school_code": "SCH03",
+              "school_name": "市第三中学"
+            },
+            "B": {
+              "source": "fixture_winner",
+              "from_fixture_id": 6,
+              "from_round": 2,
+              "from_position": 1,
+              "from_adoption_id": 11,
+              "school_id": 5,
+              "school_code": "SCH05",
+              "school_name": "市第五中学"
+            }
+          },
+          "available_schools": [
+            {
+              "slot": "A",
+              "source": "fixture_winner",
+              "from_fixture_id": 5,
+              "from_round": 2,
+              "from_position": 0,
+              "from_adoption_id": 9,
+              "school_id": 3,
+              "school_code": "SCH03",
+              "school_name": "市第三中学"
+            },
+            {
+              "slot": "B",
+              "source": "fixture_winner",
+              "from_fixture_id": 6,
+              "from_round": 2,
+              "from_position": 1,
+              "from_adoption_id": 11,
+              "school_id": 5,
+              "school_code": "SCH05",
+              "school_name": "市第五中学"
+            }
+          ],
+          "active_debate_id": 9,
+          "debates": [
+            {
+              "link_id": 7,
+              "debate_id": 8,
+              "status": "withdrawn",
+              "attached_at": "2026-12-07T12:06:00+08:00",
+              "withdrawn_at": "2026-12-07T13:02:00+08:00",
+              "withdraw_reason": "上游第 2 轮对阵换胜者，A 席原队伍的晋级失效，本对阵实辩须由正确队伍另开一场",
+              "slot_a_school_id": 1,
+              "slot_b_school_id": 5,
+              "debate_code": "M-08",
+              "debate_title": "杯赛实辩 M-08"
+            },
+            {
+              "link_id": 8,
+              "debate_id": 9,
+              "status": "active",
+              "attached_at": "2026-12-07T13:12:00+08:00",
+              "withdrawn_at": null,
+              "withdraw_reason": null,
+              "slot_a_school_id": 3,
+              "slot_b_school_id": 5,
+              "debate_code": "M-09",
+              "debate_title": "杯赛实辩 M-09"
+            }
+          ],
+          "current_adoption": {
+            "adoption_id": 10,
+            "debate_id": 9,
+            "seal_id": 10,
+            "seal_no": 1,
+            "winner_side": "A",
+            "winner_school_id": 3,
+            "winner_school_code": "SCH03",
+            "winner_school_name": "市第三中学",
+            "winner_entrant_position": 2,
+            "adopted_at": "2026-12-07T13:30:00+08:00",
+            "state": "effective",
+            "effective": true,
+            "open_suspension_ids": [],
+            "replaced_by_adoption_id": null
+          },
+          "adoption_history": [
+            {
+              "adoption_id": 7,
+              "debate_id": 8,
+              "seal_id": 7,
+              "seal_no": 1,
+              "winner_side": "A",
+              "winner_school_id": 1,
+              "winner_school_code": "SCH01",
+              "winner_school_name": "市第一中学",
+              "winner_entrant_position": 0,
+              "adopted_at": "2026-12-07T12:24:00+08:00",
+              "state": "restored_same_winner",
+              "effective": false
+            },
+            {
+              "adoption_id": 8,
+              "debate_id": 8,
+              "seal_id": 8,
+              "seal_no": 2,
+              "winner_side": "A",
+              "winner_school_id": 1,
+              "winner_school_code": "SCH01",
+              "winner_school_name": "市第一中学",
+              "winner_entrant_position": 0,
+              "adopted_at": "2026-12-07T12:40:00+08:00",
+              "state": "invalidated_downstream",
+              "effective": false
+            },
+            {
+              "adoption_id": 10,
+              "debate_id": 9,
+              "seal_id": 10,
+              "seal_no": 1,
+              "winner_side": "A",
+              "winner_school_id": 3,
+              "winner_school_code": "SCH03",
+              "winner_school_name": "市第三中学",
+              "winner_entrant_position": 2,
+              "adopted_at": "2026-12-07T13:30:00+08:00",
+              "state": "effective",
+              "effective": true
+            }
+          ],
+          "suspensions": [
+            {
+              "id": 5,
+              "cup_id": 1,
+              "origin_adoption_id": 6,
+              "affected_adoption_id": 10,
+              "affected_fixture_id": 7,
+              "reason_code": "upstream_valid_score_added",
+              "status": "restored",
+              "opened_at": "2026-12-07T13:43:00+08:00",
+              "resolved_at": "2026-12-07T13:52:00+08:00",
+              "detail": {
+                "origin_adoption_id": 6,
+                "voided_score_keys": [],
+                "added_score_keys": [
+                  "7:13:41"
+                ],
+                "old_fingerprint": "7:13:25=91|7:13:26=88|7:14:25=84|7:14:26=80",
+                "new_fingerprint": "7:13:25=91|7:13:26=88|7:13:41=90|7:14:25=84|7:14:26=80",
+                "trigger": {
+                  "action": "score_submitted",
+                  "score_id": 37,
+                  "item_code": "core",
+                  "judge_id": 41,
+                  "team_side": "A"
+                }
+              },
+              "resolution": {
+                "new_adoption_id": 11,
+                "reason": "same_winner_re_adopted"
+              }
+            }
+          ],
+          "replay_required": true,
+          "replay_reasons": [
+            {
+              "debate_id": 8,
+              "reason": "上游第 2 轮对阵换胜者，A 席原队伍的晋级失效，本对阵实辩须由正确队伍另开一场",
+              "withdrawn_at": "2026-12-07T13:02:00+08:00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -618,6 +618,51 @@ class PersistenceAndDemoTests(unittest.TestCase):
                 conn.execute("DELETE FROM seals WHERE seal_no=1")
             conn.close()
 
+    def test_cup_demo_script_runs_end_to_end_in_isolated_mode(self):
+        script = REPO_ROOT / "examples" / "run_cup_demo.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "cup_demo.db"
+            proc = subprocess.run(
+                [sys.executable, "-I", str(script), "--db", str(db)],
+                cwd=str(REPO_ROOT), capture_output=True, text=True, timeout=240,
+            )
+            if proc.returncode != 0:
+                self.fail(
+                    f"cup demo exited {proc.returncode}\n"
+                    f"STDOUT tail:\n{proc.stdout[-5000:]}\n"
+                    f"STDERR tail:\n{proc.stderr[-5000:]}"
+                )
+            self.assertIn("例子跑完", proc.stdout)
+            self.assertNotIn("[FAIL]", proc.stdout)
+            self.assertTrue(db.exists())
+            for name in ("cup_bracket.json", "cup_events.json",
+                         "cup_final_fixture_detail.json", "cup_ready_fixtures.json"):
+                self.assertTrue((Path(tmp) / name).exists())
+            conn = sqlite3.connect(str(db))
+            conn.row_factory = sqlite3.Row
+            # 8 队杯赛：7 个对阵、至少一条退出实辩、暂停有开有结案
+            self.assertEqual(
+                conn.execute("SELECT COUNT(*) FROM cup_fixtures").fetchone()[0], 7)
+            self.assertGreaterEqual(
+                conn.execute(
+                    "SELECT COUNT(*) FROM cup_fixture_debates WHERE status='withdrawn'"
+                ).fetchone()[0], 1)
+            open_n = conn.execute(
+                "SELECT COUNT(*) FROM cup_suspensions WHERE status='open'"
+            ).fetchone()[0]
+            closed_n = conn.execute(
+                "SELECT COUNT(*) FROM cup_suspensions WHERE status <> 'open'"
+            ).fetchone()[0]
+            self.assertEqual(open_n, 0)  # 演示结束时暂停均已结案
+            self.assertGreaterEqual(closed_n, 2)
+            # 实辩复用防护在库层面生效
+            self.assertEqual(
+                conn.execute(
+                    "SELECT COUNT(DISTINCT debate_id) FROM cup_fixture_debates"
+                ).fetchone()[0],
+                conn.execute("SELECT COUNT(*) FROM cup_fixture_debates").fetchone()[0])
+            conn.close()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

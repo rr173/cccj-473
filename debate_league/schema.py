@@ -182,6 +182,116 @@ CREATE TABLE IF NOT EXISTS audit_log (
 CREATE INDEX IF NOT EXISTS idx_scores_debate_item ON scores(debate_id, item_id);
 CREATE INDEX IF NOT EXISTS idx_assign_item ON assignments(item_id);
 CREATE INDEX IF NOT EXISTS idx_audit_debate ON audit_log(debate_id, id);
+
+-- ============================================================ 淘汰杯赛
+-- 杯赛：每校一队、队数为 2 的整数次幂（>=4），按对阵位置建淘汰树。
+-- 实辩（debates）通过 cup_fixture_debates 接入对阵；一场实辩一生只能
+-- 接入一次（含退出后也不得再次用于杯赛）。
+
+CREATE TABLE IF NOT EXISTS cups (
+    id          INTEGER PRIMARY KEY,
+    code        TEXT NOT NULL UNIQUE,
+    name        TEXT NOT NULL,
+    team_count  INTEGER NOT NULL CHECK (team_count >= 4),
+    created_at  TEXT NOT NULL
+);
+
+-- 参赛席位：position 为首轮对阵位置（0-based），每校在同一杯赛中至多一队。
+CREATE TABLE IF NOT EXISTS cup_entrants (
+    id          INTEGER PRIMARY KEY,
+    cup_id      INTEGER NOT NULL REFERENCES cups(id) ON DELETE RESTRICT,
+    position    INTEGER NOT NULL,
+    school_id   INTEGER NOT NULL REFERENCES schools(id),
+    UNIQUE (cup_id, position),
+    UNIQUE (cup_id, school_id)
+);
+
+-- 对阵：首轮席位直接指向 entrant position；之后轮次指向前置对阵。
+CREATE TABLE IF NOT EXISTS cup_fixtures (
+    id                        INTEGER PRIMARY KEY,
+    cup_id                    INTEGER NOT NULL REFERENCES cups(id) ON DELETE RESTRICT,
+    round_no                  INTEGER NOT NULL CHECK (round_no >= 1),
+    position                  INTEGER NOT NULL CHECK (position >= 0),
+    slot_a_entrant            INTEGER,
+    slot_b_entrant            INTEGER,
+    slot_a_predecessor_id     INTEGER REFERENCES cup_fixtures(id),
+    slot_b_predecessor_id     INTEGER REFERENCES cup_fixtures(id),
+    UNIQUE (cup_id, round_no, position)
+);
+
+CREATE INDEX IF NOT EXISTS idx_cup_fixtures_cup ON cup_fixtures(cup_id, round_no, position);
+
+-- 对阵接入的实辩（当前在用 active / 因上游换胜者退出 withdrawn）。
+-- UNIQUE(debate_id)：实辩一旦用于杯赛（哪怕已退出）不得再次接入。
+CREATE TABLE IF NOT EXISTS cup_fixture_debates (
+    id                 INTEGER PRIMARY KEY,
+    cup_id             INTEGER NOT NULL REFERENCES cups(id) ON DELETE RESTRICT,
+    fixture_id         INTEGER NOT NULL REFERENCES cup_fixtures(id) ON DELETE RESTRICT,
+    debate_id          INTEGER NOT NULL REFERENCES debates(id) ON DELETE RESTRICT,
+    slot_a_school_id   INTEGER NOT NULL REFERENCES schools(id),
+    slot_b_school_id   INTEGER NOT NULL REFERENCES schools(id),
+    status             TEXT NOT NULL CHECK (status IN ('active', 'withdrawn')),
+    attached_at        TEXT NOT NULL,
+    withdrawn_at       TEXT,
+    withdraw_reason    TEXT,
+    UNIQUE (debate_id)
+);
+
+-- 同一对阵同时只能有一场在用实辩。
+CREATE UNIQUE INDEX IF NOT EXISTS ux_cup_fixture_active
+    ON cup_fixture_debates(fixture_id) WHERE status = 'active';
+
+-- 主持人明确采用的裁决（基于签章）。每次采用一行，状态机记录暂停/恢复/作废。
+CREATE TABLE IF NOT EXISTS cup_adoptions (
+    id                        INTEGER PRIMARY KEY,
+    cup_id                    INTEGER NOT NULL REFERENCES cups(id) ON DELETE RESTRICT,
+    fixture_id                INTEGER NOT NULL REFERENCES cup_fixtures(id) ON DELETE RESTRICT,
+    debate_id                 INTEGER NOT NULL REFERENCES debates(id) ON DELETE RESTRICT,
+    seal_id                   INTEGER NOT NULL REFERENCES seals(id) ON DELETE RESTRICT,
+    seal_no                   INTEGER NOT NULL,
+    winner_side               TEXT NOT NULL CHECK (winner_side IN ('A', 'B')),
+    winner_school_id          INTEGER NOT NULL REFERENCES schools(id),
+    winner_entrant_position   INTEGER NOT NULL,
+    -- 采用时刻有效分集合的指纹；后续凭它判定“有效分作废/新增”。
+    score_fingerprint         TEXT NOT NULL,
+    adopted_at                TEXT NOT NULL,
+    state                     TEXT NOT NULL CHECK (state IN (
+                                  'effective',
+                                  'self_suspended',
+                                  'upstream_suspended',
+                                  'restored_same_winner',
+                                  'superseded_winner_changed',
+                                  'invalidated_downstream')),
+    replaced_by_adoption_id   INTEGER REFERENCES cup_adoptions(id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_cup_adoptions_fixture ON cup_adoptions(fixture_id, id);
+
+-- 暂停记录：origin 为分数变动的裁决本身，affected 为被暂停的裁决
+-- （下游传播时 affected != origin）。多处暂停各自独立开合。
+CREATE TABLE IF NOT EXISTS cup_suspensions (
+    id                     INTEGER PRIMARY KEY,
+    cup_id                 INTEGER NOT NULL REFERENCES cups(id) ON DELETE RESTRICT,
+    origin_adoption_id     INTEGER NOT NULL REFERENCES cup_adoptions(id) ON DELETE RESTRICT,
+    affected_adoption_id   INTEGER NOT NULL REFERENCES cup_adoptions(id) ON DELETE RESTRICT,
+    affected_fixture_id    INTEGER NOT NULL REFERENCES cup_fixtures(id) ON DELETE RESTRICT,
+    reason_code            TEXT NOT NULL,
+    detail_json            TEXT,
+    status                 TEXT NOT NULL CHECK (status IN ('open', 'restored', 'withdrawn')),
+    opened_at              TEXT NOT NULL,
+    resolved_at            TEXT,
+    resolution_json        TEXT
+);
+
+-- 同一来源对同一裁决至多保留一条未结束暂停。
+CREATE UNIQUE INDEX IF NOT EXISTS ux_cup_suspension_open
+    ON cup_suspensions(origin_adoption_id, affected_adoption_id)
+    WHERE status = 'open';
+
+CREATE INDEX IF NOT EXISTS idx_cup_suspensions_affected
+    ON cup_suspensions(affected_adoption_id, status);
+CREATE INDEX IF NOT EXISTS idx_cup_suspensions_origin
+    ON cup_suspensions(origin_adoption_id, status);
 """
 
 

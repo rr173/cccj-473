@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
 from .assignment import solve_assignment
+from .cup import CupMixin, score_fingerprint
 from .errors import (
     AssignmentImpossible,
     ConflictError,
@@ -27,7 +28,7 @@ def default_clock() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-class LeagueService:
+class LeagueService(CupMixin):
     def __init__(self, db_path: str = ":memory:", clock: Optional[Callable[[], str]] = None):
         self.db_path = str(db_path)
         self.clock = clock or default_clock
@@ -443,6 +444,14 @@ class LeagueService:
             },
             debate_id,
             actor,
+        )
+        # 回避级联可能作废已采用裁决依据的有效分 → 触发杯赛暂停；
+        # 若有效分集合实际未变（指纹不变），杯赛晋级状态原样保留。
+        self.refresh_cup_after_score_change(
+            debate_id,
+            trigger={"action": "recusal_declaration",
+                     "new_link_ids": new_link_ids,
+                     "voided_score_ids": effects["voided_score_ids"]},
         )
         self.conn.commit()
         return {
@@ -906,6 +915,9 @@ class LeagueService:
             raise ValidationError(f"未知评分来源 {source}")
         if isinstance(score, bool) or not isinstance(score, int):
             raise ValidationError("评分必须是整数")
+        self._get_debate(debate_id)
+        # 杯赛闸门：受上游暂停的下游实辩暂停收分（起源实辩仍可补评）
+        self._guard_cup_paused(debate_id, "提交分数")
         item = self._resolve_item(debate_id, item_ref)
         judge = self._resolve_judge(debate_id, judge_ref)
         team = self._resolve_team(debate_id, team_ref)
@@ -957,6 +969,13 @@ class LeagueService:
             },
             debate_id,
             actor or judge["name"],
+        )
+        # 新增有效分可能使已采用的杯赛裁决进入暂停
+        self.refresh_cup_after_score_change(
+            debate_id,
+            trigger={"action": "score_submitted", "score_id": score_id,
+                     "item_code": item["code"], "judge_id": judge["id"],
+                     "team_side": team["side"]},
         )
         self.conn.commit()
         return score_id
@@ -1029,6 +1048,9 @@ class LeagueService:
         if not chair_name or not chair_name.strip():
             raise ValidationError("主持人姓名不能为空")
 
+        # 杯赛闸门：受上游暂停的下游实辩暂停签章
+        self._guard_cup_paused(debate_id, "主持人签章")
+
         # 签章前再跑一次回避闭包处置，确保迟到关系已落实。
         effects = self._apply_recusal_effects(debate_id)
         if effects["voided_score_ids"]:
@@ -1039,6 +1061,8 @@ class LeagueService:
 
         report = compute_status(self.conn, debate_id)
         if not report.formable:
+            self.refresh_cup_after_score_change(
+                debate_id, trigger={"action": "chair_sign_blocked"})
             self.conn.commit()  # 保留本次级联作废结果
             raise SigningBlocked(
                 "当前配额/成对人数未满足，不能签章；请按 blockers 补评",
@@ -1052,6 +1076,8 @@ class LeagueService:
             "note": note,
             "signed_at": now,
         }
+        # 把签章时刻的有效分指纹写入快照：杯赛采用据此确认“签章基于当前分数”
+        snapshot["score_fingerprint"] = score_fingerprint(self.conn, debate_id)
         digest = canonical_digest(snapshot)
 
         seal_no_row = self.conn.execute(
@@ -1088,6 +1114,9 @@ class LeagueService:
             debate_id,
             actor or chair_name,
         )
+        # 签章前复核若发生过级联作废，同样要驱动杯赛暂停状态
+        self.refresh_cup_after_score_change(
+            debate_id, trigger={"action": "chair_sign", "seal_id": seal_id})
         self.conn.commit()
         return {
             "seal_id": seal_id,

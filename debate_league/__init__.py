@@ -21,8 +21,9 @@ from .service import LeagueService
 from .status import compute_status, StatusReport
 from .assignment import solve_assignment
 from .recusal import build_closure, UnionFind
+from .cup import score_fingerprint
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "LeagueService",
@@ -37,4 +38,5 @@ __all__ = [
     "solve_assignment",
     "build_closure",
     "UnionFind",
+    "score_fingerprint",
 ]

@@ -1,0 +1,216 @@
+[
+  {
+    "fixture_id": 1,
+    "round": 1,
+    "position": 0,
+    "state": "decided",
+    "can_open": false,
+    "blocker": null,
+    "available_schools": [
+      {
+        "slot": "A",
+        "source": "entrant",
+        "entrant_position": 0,
+        "school_id": 1,
+        "school_code": "SCH01",
+        "school_name": "市第一中学"
+      },
+      {
+        "slot": "B",
+        "source": "entrant",
+        "entrant_position": 1,
+        "school_id": 2,
+        "school_code": "SCH02",
+        "school_name": "市第二中学"
+      }
+    ],
+    "active_debate_id": 1,
+    "replay_required": false
+  },
+  {
+    "fixture_id": 2,
+    "round": 1,
+    "position": 1,
+    "state": "decided",
+    "can_open": false,
+    "blocker": null,
+    "available_schools": [
+      {
+        "slot": "A",
+        "source": "entrant",
+        "entrant_position": 2,
+        "school_id": 3,
+        "school_code": "SCH03",
+        "school_name": "市第三中学"
+      },
+      {
+        "slot": "B",
+        "source": "entrant",
+        "entrant_position": 3,
+        "school_id": 4,
+        "school_code": "SCH04",
+        "school_name": "市第四中学"
+      }
+    ],
+    "active_debate_id": 2,
+    "replay_required": false
+  },
+  {
+    "fixture_id": 3,
+    "round": 1,
+    "position": 2,
+    "state": "decided",
+    "can_open": false,
+    "blocker": null,
+    "available_schools": [
+      {
+        "slot": "A",
+        "source": "entrant",
+        "entrant_position": 4,
+        "school_id": 5,
+        "school_code": "SCH05",
+        "school_name": "市第五中学"
+      },
+      {
+        "slot": "B",
+        "source": "entrant",
+        "entrant_position": 5,
+        "school_id": 6,
+        "school_code": "SCH06",
+        "school_name": "市第六中学"
+      }
+    ],
+    "active_debate_id": 3,
+    "replay_required": false
+  },
+  {
+    "fixture_id": 4,
+    "round": 1,
+    "position": 3,
+    "state": "decided",
+    "can_open": false,
+    "blocker": null,
+    "available_schools": [
+      {
+        "slot": "A",
+        "source": "entrant",
+        "entrant_position": 6,
+        "school_id": 7,
+        "school_code": "SCH07",
+        "school_name": "市第七中学"
+      },
+      {
+        "slot": "B",
+        "source": "entrant",
+        "entrant_position": 7,
+        "school_id": 8,
+        "school_code": "SCH08",
+        "school_name": "市第八中学"
+      }
+    ],
+    "active_debate_id": 4,
+    "replay_required": false
+  },
+  {
+    "fixture_id": 5,
+    "round": 2,
+    "position": 0,
+    "state": "decided",
+    "can_open": false,
+    "blocker": null,
+    "available_schools": [
+      {
+        "slot": "A",
+        "source": "fixture_winner",
+        "from_fixture_id": 1,
+        "from_round": 1,
+        "from_position": 0,
+        "from_adoption_id": 1,
+        "school_id": 1,
+        "school_code": "SCH01",
+        "school_name": "市第一中学"
+      },
+      {
+        "slot": "B",
+        "source": "fixture_winner",
+        "from_fixture_id": 2,
+        "from_round": 1,
+        "from_position": 1,
+        "from_adoption_id": 2,
+        "school_id": 3,
+        "school_code": "SCH03",
+        "school_name": "市第三中学"
+      }
+    ],
+    "active_debate_id": 6,
+    "replay_required": false
+  },
+  {
+    "fixture_id": 6,
+    "round": 2,
+    "position": 1,
+    "state": "decided",
+    "can_open": false,
+    "blocker": null,
+    "available_schools": [
+      {
+        "slot": "A",
+        "source": "fixture_winner",
+        "from_fixture_id": 3,
+        "from_round": 1,
+        "from_position": 2,
+        "from_adoption_id": 3,
+        "school_id": 5,
+        "school_code": "SCH05",
+        "school_name": "市第五中学"
+      },
+      {
+        "slot": "B",
+        "source": "fixture_winner",
+        "from_fixture_id": 4,
+        "from_round": 1,
+        "from_position": 3,
+        "from_adoption_id": 4,
+        "school_id": 7,
+        "school_code": "SCH07",
+        "school_name": "市第七中学"
+      }
+    ],
+    "active_debate_id": 7,
+    "replay_required": false
+  },
+  {
+    "fixture_id": 7,
+    "round": 3,
+    "position": 0,
+    "state": "decided",
+    "can_open": false,
+    "blocker": null,
+    "available_schools": [
+      {
+        "slot": "A",
+        "source": "fixture_winner",
+        "from_fixture_id": 5,
+        "from_round": 2,
+        "from_position": 0,
+        "from_adoption_id": 9,
+        "school_id": 3,
+        "school_code": "SCH03",
+        "school_name": "市第三中学"
+      },
+      {
+        "slot": "B",
+        "source": "fixture_winner",
+        "from_fixture_id": 6,
+        "from_round": 2,
+        "from_position": 1,
+        "from_adoption_id": 11,
+        "school_id": 5,
+        "school_code": "SCH05",
+        "school_name": "市第五中学"
+      }
+    ],
+    "active_debate_id": 9,
+    "replay_required": true
+  }
+]
