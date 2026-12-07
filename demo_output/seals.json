@@ -1,0 +1,772 @@
+[
+  {
+    "seal_no": 1,
+    "sealed_at": "2026-12-07T09:33:00+08:00",
+    "chair_name": "钱守正（联赛主持人）",
+    "winner_side": "A",
+    "content_digest": "b7eda94ff77b43adec05296e110d2fef37299373c2d1efacca3e9d3c29555af3",
+    "digest_verified": true,
+    "snapshot": {
+      "debate_id": 1,
+      "debate_code": "DEBATE-2026-SPRING-R1",
+      "debate_title": "2026 校际辩论联赛 · 春季赛第一轮 · 一场实辩",
+      "config": {
+        "quorum": 3,
+        "paired_quorum": 3,
+        "max_items_per_judge": 3
+      },
+      "items": [
+        {
+          "item_id": 1,
+          "code": "construct",
+          "name": "开篇立论",
+          "sort_order": 1,
+          "max_score": 100,
+          "teams": {
+            "A": {
+              "side": "A",
+              "team_id": 1,
+              "school_id": 1,
+              "team_name": "一中·启明队",
+              "scores": [
+                {
+                  "judge_id": 1,
+                  "judge_name": "周明",
+                  "score": 95,
+                  "source": "original",
+                  "recusal_group": "judge:1"
+                },
+                {
+                  "judge_id": 3,
+                  "judge_name": "郑强",
+                  "score": 98,
+                  "source": "original",
+                  "recusal_group": "judge:3"
+                },
+                {
+                  "judge_id": 4,
+                  "judge_name": "冯丽",
+                  "score": 91,
+                  "source": "original",
+                  "recusal_group": "judge:4"
+                }
+              ],
+              "average_rational": "284/3",
+              "average_decimal": 94.6667,
+              "independent_judges": 3,
+              "independent_groups": [
+                "judge:1",
+                "judge:3",
+                "judge:4"
+              ],
+              "quorum": 3,
+              "quota_met": true
+            },
+            "B": {
+              "side": "B",
+              "team_id": 2,
+              "school_id": 2,
+              "team_name": "二中·弘毅队",
+              "scores": [
+                {
+                  "judge_id": 1,
+                  "judge_name": "周明",
+                  "score": 90,
+                  "source": "original",
+                  "recusal_group": "judge:1"
+                },
+                {
+                  "judge_id": 3,
+                  "judge_name": "郑强",
+                  "score": 93,
+                  "source": "original",
+                  "recusal_group": "judge:3"
+                },
+                {
+                  "judge_id": 4,
+                  "judge_name": "冯丽",
+                  "score": 86,
+                  "source": "original",
+                  "recusal_group": "judge:4"
+                }
+              ],
+              "average_rational": "269/3",
+              "average_decimal": 89.6667,
+              "independent_judges": 3,
+              "independent_groups": [
+                "judge:1",
+                "judge:3",
+                "judge:4"
+              ],
+              "quorum": 3,
+              "quota_met": true
+            }
+          },
+          "paired_judge_ids": [
+            1,
+            3,
+            4
+          ],
+          "paired_count": 3,
+          "paired_quorum": 3,
+          "paired_met": true,
+          "complete": true,
+          "collisions_pending": [],
+          "voided_scores": []
+        },
+        {
+          "item_id": 2,
+          "code": "cross",
+          "name": "质询交锋",
+          "sort_order": 2,
+          "max_score": 100,
+          "teams": {
+            "A": {
+              "side": "A",
+              "team_id": 1,
+              "school_id": 1,
+              "team_name": "一中·启明队",
+              "scores": [
+                {
+                  "judge_id": 2,
+                  "judge_name": "吴芳",
+                  "score": 83,
+                  "source": "original",
+                  "recusal_group": "judge:1"
+                },
+                {
+                  "judge_id": 5,
+                  "judge_name": "陈静",
+                  "score": 91,
+                  "source": "original",
+                  "recusal_group": "judge:5"
+                },
+                {
+                  "judge_id": 6,
+                  "judge_name": "褚卫",
+                  "score": 89,
+                  "source": "original",
+                  "recusal_group": "judge:6"
+                }
+              ],
+              "average_rational": "263/3",
+              "average_decimal": 87.6667,
+              "independent_judges": 3,
+              "independent_groups": [
+                "judge:1",
+                "judge:5",
+                "judge:6"
+              ],
+              "quorum": 3,
+              "quota_met": true
+            },
+            "B": {
+              "side": "B",
+              "team_id": 2,
+              "school_id": 2,
+              "team_name": "二中·弘毅队",
+              "scores": [
+                {
+                  "judge_id": 2,
+                  "judge_name": "吴芳",
+                  "score": 78,
+                  "source": "original",
+                  "recusal_group": "judge:1"
+                },
+                {
+                  "judge_id": 5,
+                  "judge_name": "陈静",
+                  "score": 86,
+                  "source": "original",
+                  "recusal_group": "judge:5"
+                },
+                {
+                  "judge_id": 6,
+                  "judge_name": "褚卫",
+                  "score": 84,
+                  "source": "original",
+                  "recusal_group": "judge:6"
+                }
+              ],
+              "average_rational": "248/3",
+              "average_decimal": 82.6667,
+              "independent_judges": 3,
+              "independent_groups": [
+                "judge:1",
+                "judge:5",
+                "judge:6"
+              ],
+              "quorum": 3,
+              "quota_met": true
+            }
+          },
+          "paired_judge_ids": [
+            2,
+            5,
+            6
+          ],
+          "paired_count": 3,
+          "paired_quorum": 3,
+          "paired_met": true,
+          "complete": true,
+          "collisions_pending": [],
+          "voided_scores": []
+        },
+        {
+          "item_id": 3,
+          "code": "summary",
+          "name": "总结陈词",
+          "sort_order": 3,
+          "max_score": 100,
+          "teams": {
+            "A": {
+              "side": "A",
+              "team_id": 1,
+              "school_id": 1,
+              "team_name": "一中·启明队",
+              "scores": [
+                {
+                  "judge_id": 1,
+                  "judge_name": "周明",
+                  "score": 93,
+                  "source": "original",
+                  "recusal_group": "judge:1"
+                },
+                {
+                  "judge_id": 3,
+                  "judge_name": "郑强",
+                  "score": 96,
+                  "source": "original",
+                  "recusal_group": "judge:3"
+                },
+                {
+                  "judge_id": 4,
+                  "judge_name": "冯丽",
+                  "score": 89,
+                  "source": "original",
+                  "recusal_group": "judge:4"
+                }
+              ],
+              "average_rational": "278/3",
+              "average_decimal": 92.6667,
+              "independent_judges": 3,
+              "independent_groups": [
+                "judge:1",
+                "judge:3",
+                "judge:4"
+              ],
+              "quorum": 3,
+              "quota_met": true
+            },
+            "B": {
+              "side": "B",
+              "team_id": 2,
+              "school_id": 2,
+              "team_name": "二中·弘毅队",
+              "scores": [
+                {
+                  "judge_id": 1,
+                  "judge_name": "周明",
+                  "score": 88,
+                  "source": "original",
+                  "recusal_group": "judge:1"
+                },
+                {
+                  "judge_id": 3,
+                  "judge_name": "郑强",
+                  "score": 91,
+                  "source": "original",
+                  "recusal_group": "judge:3"
+                },
+                {
+                  "judge_id": 4,
+                  "judge_name": "冯丽",
+                  "score": 84,
+                  "source": "original",
+                  "recusal_group": "judge:4"
+                }
+              ],
+              "average_rational": "263/3",
+              "average_decimal": 87.6667,
+              "independent_judges": 3,
+              "independent_groups": [
+                "judge:1",
+                "judge:3",
+                "judge:4"
+              ],
+              "quorum": 3,
+              "quota_met": true
+            }
+          },
+          "paired_judge_ids": [
+            1,
+            3,
+            4
+          ],
+          "paired_count": 3,
+          "paired_quorum": 3,
+          "paired_met": true,
+          "complete": true,
+          "collisions_pending": [],
+          "voided_scores": []
+        }
+      ],
+      "totals_rational": {
+        "A": "275",
+        "B": "260"
+      },
+      "totals_decimal": {
+        "A": 275.0,
+        "B": 260.0
+      },
+      "winner_side": "A",
+      "formable": true,
+      "blockers": [],
+      "seal_meta": {
+        "chair_name": "钱守正（联赛主持人）",
+        "note": "首轮实辩首次签章",
+        "signed_at": "2026-12-07T09:33:00+08:00"
+      }
+    }
+  },
+  {
+    "seal_no": 2,
+    "sealed_at": "2026-12-07T10:14:00+08:00",
+    "chair_name": "钱守正（联赛主持人）",
+    "winner_side": "A",
+    "content_digest": "12e748b17f6233038cc193a3d8f6a76570cadaaa3cb9c6bea3ce5f19d0895f2d",
+    "digest_verified": true,
+    "snapshot": {
+      "debate_id": 1,
+      "debate_code": "DEBATE-2026-SPRING-R1",
+      "debate_title": "2026 校际辩论联赛 · 春季赛第一轮 · 一场实辩",
+      "config": {
+        "quorum": 3,
+        "paired_quorum": 3,
+        "max_items_per_judge": 3
+      },
+      "items": [
+        {
+          "item_id": 1,
+          "code": "construct",
+          "name": "开篇立论",
+          "sort_order": 1,
+          "max_score": 100,
+          "teams": {
+            "A": {
+              "side": "A",
+              "team_id": 1,
+              "school_id": 1,
+              "team_name": "一中·启明队",
+              "scores": [
+                {
+                  "judge_id": 7,
+                  "judge_name": "蒋勤",
+                  "score": 95,
+                  "source": "makeup",
+                  "recusal_group": "judge:7"
+                },
+                {
+                  "judge_id": 5,
+                  "judge_name": "陈静",
+                  "score": 98,
+                  "source": "makeup",
+                  "recusal_group": "judge:5"
+                },
+                {
+                  "judge_id": 6,
+                  "judge_name": "褚卫",
+                  "score": 91,
+                  "source": "makeup",
+                  "recusal_group": "judge:6"
+                }
+              ],
+              "average_rational": "284/3",
+              "average_decimal": 94.6667,
+              "independent_judges": 3,
+              "independent_groups": [
+                "judge:5",
+                "judge:6",
+                "judge:7"
+              ],
+              "quorum": 3,
+              "quota_met": true
+            },
+            "B": {
+              "side": "B",
+              "team_id": 2,
+              "school_id": 2,
+              "team_name": "二中·弘毅队",
+              "scores": [
+                {
+                  "judge_id": 7,
+                  "judge_name": "蒋勤",
+                  "score": 90,
+                  "source": "makeup",
+                  "recusal_group": "judge:7"
+                },
+                {
+                  "judge_id": 5,
+                  "judge_name": "陈静",
+                  "score": 93,
+                  "source": "makeup",
+                  "recusal_group": "judge:5"
+                },
+                {
+                  "judge_id": 6,
+                  "judge_name": "褚卫",
+                  "score": 86,
+                  "source": "makeup",
+                  "recusal_group": "judge:6"
+                }
+              ],
+              "average_rational": "269/3",
+              "average_decimal": 89.6667,
+              "independent_judges": 3,
+              "independent_groups": [
+                "judge:5",
+                "judge:6",
+                "judge:7"
+              ],
+              "quorum": 3,
+              "quota_met": true
+            }
+          },
+          "paired_judge_ids": [
+            5,
+            6,
+            7
+          ],
+          "paired_count": 3,
+          "paired_quorum": 3,
+          "paired_met": true,
+          "complete": true,
+          "collisions_pending": [],
+          "voided_scores": [
+            {
+              "id": 1,
+              "judge_id": 1,
+              "team_id": 1,
+              "score": 95,
+              "voided_at": "2026-12-07T09:40:00+08:00",
+              "void_reason": "same_school_recusal",
+              "void_group_id": "same-school:judge-1:school-3"
+            },
+            {
+              "id": 2,
+              "judge_id": 1,
+              "team_id": 2,
+              "score": 90,
+              "voided_at": "2026-12-07T09:40:00+08:00",
+              "void_reason": "same_school_recusal",
+              "void_group_id": "same-school:judge-1:school-3"
+            },
+            {
+              "id": 3,
+              "judge_id": 3,
+              "team_id": 1,
+              "score": 98,
+              "voided_at": "2026-12-07T09:43:00+08:00",
+              "void_reason": "recusal_group_collision",
+              "void_group_id": "closure:judge:1"
+            },
+            {
+              "id": 4,
+              "judge_id": 3,
+              "team_id": 2,
+              "score": 93,
+              "voided_at": "2026-12-07T09:43:00+08:00",
+              "void_reason": "recusal_group_collision",
+              "void_group_id": "closure:judge:1"
+            },
+            {
+              "id": 5,
+              "judge_id": 4,
+              "team_id": 1,
+              "score": 91,
+              "voided_at": "2026-12-07T09:43:00+08:00",
+              "void_reason": "recusal_group_collision",
+              "void_group_id": "closure:judge:1"
+            },
+            {
+              "id": 6,
+              "judge_id": 4,
+              "team_id": 2,
+              "score": 86,
+              "voided_at": "2026-12-07T09:43:00+08:00",
+              "void_reason": "recusal_group_collision",
+              "void_group_id": "closure:judge:1"
+            }
+          ]
+        },
+        {
+          "item_id": 2,
+          "code": "cross",
+          "name": "质询交锋",
+          "sort_order": 2,
+          "max_score": 100,
+          "teams": {
+            "A": {
+              "side": "A",
+              "team_id": 1,
+              "school_id": 1,
+              "team_name": "一中·启明队",
+              "scores": [
+                {
+                  "judge_id": 2,
+                  "judge_name": "吴芳",
+                  "score": 83,
+                  "source": "original",
+                  "recusal_group": "judge:1"
+                },
+                {
+                  "judge_id": 5,
+                  "judge_name": "陈静",
+                  "score": 91,
+                  "source": "original",
+                  "recusal_group": "judge:5"
+                },
+                {
+                  "judge_id": 6,
+                  "judge_name": "褚卫",
+                  "score": 89,
+                  "source": "original",
+                  "recusal_group": "judge:6"
+                }
+              ],
+              "average_rational": "263/3",
+              "average_decimal": 87.6667,
+              "independent_judges": 3,
+              "independent_groups": [
+                "judge:1",
+                "judge:5",
+                "judge:6"
+              ],
+              "quorum": 3,
+              "quota_met": true
+            },
+            "B": {
+              "side": "B",
+              "team_id": 2,
+              "school_id": 2,
+              "team_name": "二中·弘毅队",
+              "scores": [
+                {
+                  "judge_id": 2,
+                  "judge_name": "吴芳",
+                  "score": 78,
+                  "source": "original",
+                  "recusal_group": "judge:1"
+                },
+                {
+                  "judge_id": 5,
+                  "judge_name": "陈静",
+                  "score": 86,
+                  "source": "original",
+                  "recusal_group": "judge:5"
+                },
+                {
+                  "judge_id": 6,
+                  "judge_name": "褚卫",
+                  "score": 84,
+                  "source": "original",
+                  "recusal_group": "judge:6"
+                }
+              ],
+              "average_rational": "248/3",
+              "average_decimal": 82.6667,
+              "independent_judges": 3,
+              "independent_groups": [
+                "judge:1",
+                "judge:5",
+                "judge:6"
+              ],
+              "quorum": 3,
+              "quota_met": true
+            }
+          },
+          "paired_judge_ids": [
+            2,
+            5,
+            6
+          ],
+          "paired_count": 3,
+          "paired_quorum": 3,
+          "paired_met": true,
+          "complete": true,
+          "collisions_pending": [],
+          "voided_scores": []
+        },
+        {
+          "item_id": 3,
+          "code": "summary",
+          "name": "总结陈词",
+          "sort_order": 3,
+          "max_score": 100,
+          "teams": {
+            "A": {
+              "side": "A",
+              "team_id": 1,
+              "school_id": 1,
+              "team_name": "一中·启明队",
+              "scores": [
+                {
+                  "judge_id": 8,
+                  "judge_name": "韩雪",
+                  "score": 93,
+                  "source": "makeup",
+                  "recusal_group": "judge:7"
+                },
+                {
+                  "judge_id": 5,
+                  "judge_name": "陈静",
+                  "score": 96,
+                  "source": "makeup",
+                  "recusal_group": "judge:5"
+                },
+                {
+                  "judge_id": 6,
+                  "judge_name": "褚卫",
+                  "score": 89,
+                  "source": "makeup",
+                  "recusal_group": "judge:6"
+                }
+              ],
+              "average_rational": "278/3",
+              "average_decimal": 92.6667,
+              "independent_judges": 3,
+              "independent_groups": [
+                "judge:5",
+                "judge:6",
+                "judge:7"
+              ],
+              "quorum": 3,
+              "quota_met": true
+            },
+            "B": {
+              "side": "B",
+              "team_id": 2,
+              "school_id": 2,
+              "team_name": "二中·弘毅队",
+              "scores": [
+                {
+                  "judge_id": 8,
+                  "judge_name": "韩雪",
+                  "score": 88,
+                  "source": "makeup",
+                  "recusal_group": "judge:7"
+                },
+                {
+                  "judge_id": 5,
+                  "judge_name": "陈静",
+                  "score": 91,
+                  "source": "makeup",
+                  "recusal_group": "judge:5"
+                },
+                {
+                  "judge_id": 6,
+                  "judge_name": "褚卫",
+                  "score": 84,
+                  "source": "makeup",
+                  "recusal_group": "judge:6"
+                }
+              ],
+              "average_rational": "263/3",
+              "average_decimal": 87.6667,
+              "independent_judges": 3,
+              "independent_groups": [
+                "judge:5",
+                "judge:6",
+                "judge:7"
+              ],
+              "quorum": 3,
+              "quota_met": true
+            }
+          },
+          "paired_judge_ids": [
+            5,
+            6,
+            8
+          ],
+          "paired_count": 3,
+          "paired_quorum": 3,
+          "paired_met": true,
+          "complete": true,
+          "collisions_pending": [],
+          "voided_scores": [
+            {
+              "id": 13,
+              "judge_id": 1,
+              "team_id": 1,
+              "score": 93,
+              "voided_at": "2026-12-07T09:40:00+08:00",
+              "void_reason": "same_school_recusal",
+              "void_group_id": "same-school:judge-1:school-3"
+            },
+            {
+              "id": 14,
+              "judge_id": 1,
+              "team_id": 2,
+              "score": 88,
+              "voided_at": "2026-12-07T09:40:00+08:00",
+              "void_reason": "same_school_recusal",
+              "void_group_id": "same-school:judge-1:school-3"
+            },
+            {
+              "id": 15,
+              "judge_id": 3,
+              "team_id": 1,
+              "score": 96,
+              "voided_at": "2026-12-07T09:43:00+08:00",
+              "void_reason": "recusal_group_collision",
+              "void_group_id": "closure:judge:1"
+            },
+            {
+              "id": 16,
+              "judge_id": 3,
+              "team_id": 2,
+              "score": 91,
+              "voided_at": "2026-12-07T09:43:00+08:00",
+              "void_reason": "recusal_group_collision",
+              "void_group_id": "closure:judge:1"
+            },
+            {
+              "id": 17,
+              "judge_id": 4,
+              "team_id": 1,
+              "score": 89,
+              "voided_at": "2026-12-07T09:43:00+08:00",
+              "void_reason": "recusal_group_collision",
+              "void_group_id": "closure:judge:1"
+            },
+            {
+              "id": 18,
+              "judge_id": 4,
+              "team_id": 2,
+              "score": 84,
+              "voided_at": "2026-12-07T09:43:00+08:00",
+              "void_reason": "recusal_group_collision",
+              "void_group_id": "closure:judge:1"
+            }
+          ]
+        }
+      ],
+      "totals_rational": {
+        "A": "275",
+        "B": "260"
+      },
+      "totals_decimal": {
+        "A": 275.0,
+        "B": 260.0
+      },
+      "winner_side": "A",
+      "formable": true,
+      "blockers": [],
+      "seal_meta": {
+        "chair_name": "钱守正（联赛主持人）",
+        "note": "迟到回避处置并补评后重新签章；原签章 #1 保留",
+        "signed_at": "2026-12-07T10:14:00+08:00"
+      }
+    }
+  }
+]
