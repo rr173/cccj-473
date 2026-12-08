@@ -14,11 +14,21 @@
 满足”时一次性接入实辩并占房，场务按实际实辩逐条确认清场；赛务与场务可经独立
 连接并发办理，全部状态落库、重启可续。
 
+最后加入**评委劳务费结算**：登记资助款与可追加拨付额度、为实辩指定唯一资助款与
+每份成对评分的整数分费率、用收款人编号关联各场评委（同名按 judge 编号区分、同一人
+跨场复用编号）；费用按“已关联评委在同一分项对双方都有有效分”逐份派生，常规评分与
+补评同规则，迟报回避使成对失效即从应得扣除，杯赛裁决/暂停/重打不改变已发生费用；
+财务按批次号选一笔或多笔资助款，逐款按可安排额比例（最大余数 + 编号字典序）分配
+整数分，同一收款人跨款合成一条正金额指令并保留分担；本地模拟银行逐笔回执（幂等、
+回执号唯一、金额校验、失败释放），并核对应得/待回执/实付/多付/可安排额与资助款
+剩余额度；多连接交错办理等价逐笔，重开数据库完整可查。
+
 - 仅依赖 Python 标准库（`sqlite3` / `fractions` / `dataclasses` / `json` …），Python ≥ 3.10。
-- 所有历史提交只作废、不删除；签章表只追加，并有 SQLite 触发器禁止 `UPDATE/DELETE`。
-- 胜负一律用 `fractions.Fraction` 比较“各项平均得分之和”，同分即并列，杜绝浮点误差。
-- 杯赛与场地状态全部落库（杯赛六张表 + 场地六张表 + 审计轨迹），重开数据库即可续办；
-  普通单场流程与未启用场地管理的杯赛沿用原入口。
+- 所有历史提交只作废、不删除；签章表与银行回执表只追加，并有 SQLite 触发器禁止 `UPDATE/DELETE`。
+- 胜负一律用 `fractions.Fraction` 比较“各项平均得分之和”，同分即并列，杜绝浮点误差；
+  **劳务费金额一律用整数分（cents）**，比例分配用取整 + 最大余数法，全程无浮点。
+- 杯赛与场地状态全部落库（杯赛六张表 + 场地六张表 + 结算十张表 + 审计轨迹），
+  重开数据库即可续办；普通单场流程与未启用场地管理的杯赛沿用原入口。
 
 ## 快速开始
 
@@ -39,7 +49,14 @@ python3 examples/run_cup_demo.py --db /tmp/cup.db
 python3 examples/run_venue_demo.py
 python3 examples/run_venue_demo.py --db /tmp/venue.db
 
-# 4) 单元/集成测试（78 个用例，含以 python -I 子进程跑三份完整演示与多线程并发用例）
+# 4) 劳务费结算端到端例子（资助款追加/收款人关联/成对费用/迟报扣费/补评同规则/
+#    比例分配与余数裁决/多款合成指令/批次幂等/银行回执冲突/多付抵扣/重开核对/
+#    多连接并发，82 项断言 + 5 份 JSON）
+python3 examples/run_settlement_demo.py
+# 或
+./run_settlement_demo.sh --db /tmp/settlement.db
+
+# 5) 单元/集成测试（120 个用例，含以 python -I 子进程跑四份完整演示与多线程并发用例）
 python3 -m unittest discover -s tests -v
 ```
 
@@ -55,7 +72,13 @@ python3 -m unittest discover -s tests -v
   cup_events.json`：杯赛对阵树、可开赛清单、决赛台账（含退出/暂停原因）与操作先后顺序；
 - `venue_schedule_overview.json / venue_closure_replan.json /
   venue_room_status.json / venue_events.json`：场地最新通知/历史/待排三桶视图、
-  封场修订改动报告、房间占场状态与场地审计顺序。
+  封场修订改动报告、房间占场状态与场地审计顺序；
+- `settlement_fee_lines.json`：当前全部已关联成对费用明细（实辩/分项/评委/收款人/
+  资助款/费率/两侧分 id）；`settlement_reconciliation.json`：每笔资助款额度剩余与
+  每个“收款人 × 资助款”的应得/待回执/实付/失败/多付/可安排额；
+  `settlement_batches.json`：全部批次、指令、资助款分担与回执；
+  `settlement_events.json`：结算七类审计轨迹；`settlement_concurrency.json`：
+  8 线程并发建批 + 4 连接并发回执的串行等价结果。
 
 演示脚本与测试都会自行把仓库根目录加入 `sys.path`，因此从任意工作目录运行均可。
 
@@ -373,6 +396,191 @@ svc.venue_cup_events(cup_id)
 svc.fixture_detail(fixture_id)["venue"]
 ```
 
+## 劳务费结算（资助款 · 收款人 · 批次 · 银行回执 · 对账）
+
+财务给评委发劳务费的完整闭环，全部金额为**整数分**，银行由本地
+`debate_league.bank.MockBankGateway` 模拟（无网络）。结算能力以
+`SettlementMixin` 挂在同一个 `LeagueService` 上，与赛务/杯赛/场地共用连接、
+审计与 SQLite 库；不依赖杯赛或场地是否启用。
+
+### 角色与对象
+
+- **资助款 `funding_sources`**：一笔经费来源（代码唯一），`quota_cents` 为累计
+  拨付额度；初始额度与每次追加各写一行 `funding_quota_grants` 台账（只追加）。
+  某款的**成功指令分担 + 待回执指令分担**都占用额度，失败回执释放全部占额。
+- **收款人 `payees`**：财务侧编号 `payee_code` 全局唯一，是比例分配余数并列时的
+  字典序裁决键；同一自然人参加多场实辩时，把各场的评委登记行关联到同一编号。
+- **实辩结算配置 `debate_settlements`**：一场实辩至多一条，指定**一笔**资助款与
+  **每份成对评分费率 `rate_cents`**（整数分）。启用后资助款/费率保留：相同参数
+  重入幂等，改选一律拒绝；评分已完成的“已有实辩”也可随时启用，费用按当前有效
+  成对分派生。
+- **评委关联 `judge_payee_links`**：按 `judges.id`（评委编号）关联收款人，
+  `UNIQUE(judge_id)`——同名评委（尤其跨场同名）按编号区分；重复关联同一收款人
+  幂等，改关联他人拒绝；未关联评委随时可补登记。
+- **费用单位（纯派生）**：某已关联评委在某分项对 A、B 两队各有一条 `valid` 分
+  （部分唯一索引保证每队每评委每分项至多一条有效分）即挣**一份**，金额=该实辩
+  费率；`original` 常规评分与 `makeup` 补评同规则；只交一队分、从未交分不产生
+  费用。迟报回避（同校隶属或关联组碰撞）使任一侧有效分作废后，该成对单位立即从
+  当前应得消失；**杯赛裁决、暂停、换胜者重打状态完全不参与费用计算**。
+- **批次 `payment_batches` + `payment_batch_fundings`**：批次号业务唯一，一次选
+  一笔或多笔资助款，逐款独立结算。
+- **指令 `payment_instructions` + `payment_instruction_splits`**：一个批次 × 一个
+  收款人至多一条**正金额**指令（`UNIQUE(batch_id,payee_id)`），金额为其在各所选
+  资助款下分配额之和；splits 逐款保留承担金额，生成后由触发器禁止改/删。
+- **回执 `bank_receipts`**：一条指令至多一条终态回执，`receipt_no` 全局唯一，
+  表与触发器只追加。
+
+### 出款分配规则（`create_payment_batch`）
+
+对批次中的每笔资助款 `F`，在同一个 `BEGIN IMMEDIATE` 事务内按当前已提交状态计算：
+
+1. 款余额 `balance_F = quota_F − Σ(该款 splits 中指令状态为 pending/succeeded 的金额)`；
+2. 收款人的可安排额
+   `avail_PF = max(0, 当前应得_PF − 已成功转账_PF − 待回执_PF)`；
+   当前应得是该收款人关联的全部有效成对费用单位按各实辩费率求和（随回避/补评实时变化）；
+3. 若 `balance_F ≥ Σ avail`：每个收款人安排全部可安排额（`mode=full`）；
+4. 否则（`mode=proportional`）按可安排额比例分 `balance_F` 个整数分：
+   每人先取 `floor(avail_i·B / Σavail)`，余下的分按小数余数
+   `(avail_i·B) mod Σavail` 从大到小各补 1 分；余数相同按 `payee_code`
+   字典序升序优先（纯函数 `allocate_proportional`，单测覆盖经典
+   `1000/2000/3000 分对 100 分余额 → 17/33/50` 与并列裁决）；
+5. 各款分配按收款人汇总：同一收款人在本批跨款的正分配合成**一条**指令，
+   splits 保留每款金额；零分配收款人不生成指令；所有款都无可付额时生成
+   **空批次**（`is_empty=1`，批次行与审计保留）。
+
+**批次幂等**：`(batch_no, 所选资助款 id 集合)` 相同的重送（无论传入顺序、
+无论回执状态如何变化）取回原批次视图并标 `idempotent_replay=True`，不新增
+指令；同批次号改选不同资助款集合立即 `ConflictError`。
+
+指令与分担在生成时固定：待回执期间即使应得因回避/补评变化，已生成指令仍继续
+按 splits 占用额度与收款人口径，不会被改写。
+
+### 银行回执规则（`register_bank_receipt` + `MockBankGateway`）
+
+本地模拟银行 `MockBankGateway` 按指令编号逐笔受理，返回带全局唯一回执号的
+`BankResult(success/receipt_no/amount_cents/...)`，支持脚本化成功/失败
+（`script={instruction_no: {"success": False, ...}}`）与
+`register_batch(svc, batch_view, fail_instruction_nos=...)` 批量逐笔登记。
+服务端在写事务内强制执行：
+
+- 成功回执的金额（若银行带回）必须与指令金额一致，否则 `ValidationError` 且
+  事务回滚、指令保持 `pending`；
+- 成功 → 指令 `succeeded`，实付按原 splits 归入各资助款（对账时由
+  succeeded splits 派生 `paid_cents`）；失败 → 指令 `failed`，其全部 splits
+  不再计入占用（释放额度）；
+- 同一指令 + 同一回执号 + 同一结果的重送只记一次（`idempotent_repeat=True`）；
+- 同一回执号用于不同指令 → `ConflictError`（库层 `receipt_no UNIQUE` 兜底）；
+- 已有终态的指令收到不同回执号或不同结果 → `ConflictError`
+  （库层 `bank_receipts.instruction_id UNIQUE` 与防改删触发器兜底）。
+
+### 对账与多付抵扣（`settlement_reconciliation` / `payee_report`）
+
+`settlement_reconciliation()` 返回：
+
+- `fundings[]`：每笔资助款的 `quota_cents / granted_cents / pending_cents /
+  paid_cents / occupied_cents(=pending+paid) / remaining_cents(=quota−occupied) /
+  earned_cents`；
+- `rows[]`：每个“收款人 × 资助款”组合（含已关联但当前零费用的组合）的
+  `earned_cents 应得 / pending_cents 待回执 / paid_cents 实付 / failed_cents /
+  overpaid_cents 多付 = max(0, paid−earned) / available_cents 可安排 =
+  max(0, earned−paid−pending)`；
+- `payee_totals[]`：按收款人汇总（多付与可安排严格按同一资助款口径逐款计算后
+  再加总，**绝不跨款净额抵扣**）；以及批次/指令状态计数。
+
+多付抵扣语义：某款下实付超过当前应得的差额列多付；由于可安排额公式对
+`应得−实付−待回执` 取零下限，只有该收款人在**同一笔资助款**下之后新挣得的
+费用（新成对评分/新启用实辩）会先把 `earned` 抬过 `paid`，多付随之缩小直至
+清零，超出部分才成为可安排额。演示第 7 节给出“付 5000 → 回避作废 →
+多付 5000 → 同款后续挣 4000（多付 1000）→ 再挣 2000（净可安排 1000）→
+新批次只付 1000”的完整时间线。
+
+### 并发与持久化
+
+- 所有结算写方法（登记、追加额度、启用、关联、建批、回执）都在
+  `BEGIN IMMEDIATE` 事务内完成“读当前态 → 计算 → 落库 → 审计 → 提交”，
+  并对锁竞争重试；与其他连接上的评分提交/回避处置/回执按 SQLite 写锁串行化，
+  交错办理的结果等价于某一种逐笔办理顺序。`tests/test_settlement.py` 含
+  8 线程抢同批次号、6 线程异号抢 6000 分稀缺额度（获胜批次分配恒等于串行
+  比例结果）、6 线程同回执重送、4 回执 + 1 回避作废混合交错等用例。
+- 全部状态落库、无内存缓存；关闭后用新 `LeagueService(db_path)` 重开，
+  `list_payment_batches/get_payment_batch` 可核对原指令、splits 与回执，
+  `settlement_reconciliation` 可核对额度剩余与五栏金额。WAL + `busy_timeout`
+  支持多连接并发。
+
+### 结算 API 速览
+
+```python
+from debate_league import LeagueService, MockBankGateway, allocate_proportional
+
+svc = LeagueService("settle.db")
+
+# 1) 资助款与拨付额度（可追加）；收款人编号
+edu = svc.register_funding("FUND-EDU", "市教育局劳务费专项", 100_000)  # 初始 1000 元=100000 分
+svc.add_funding_quota("FUND-EDU", 20_000, actor="财务主管")          # 追加 200 元
+svc.register_payee("P001", "王建国", account_ref="6222…")            # 收款人编号（字典序裁决键）
+
+# 2) 为需要结算的实辩指定一笔资助款与每份成对评分费率（分）；已有实辩也可启用
+svc.enable_debate_settlement(debate_id, "FUND-EDU", rate_cents=5000)
+svc.link_judge_payee(debate_id, judge_id, "P001")   # 同名评委按 judge_id 区分
+svc.list_unlinked_judges(debate_id)                  # 尚未关联收款人的评委 + 预估费用
+svc.unlinked_fee_units(debate_id)                    # 尚未关联收款人的成对费用
+
+# 3) 费用追溯：每条对应 实辩 × 分项 × 评委 的当前有效成对费用
+svc.list_fee_lines(debate_id=..., payee_ref="P001", funding_ref="FUND-EDU")
+svc.debate_settlement_overview(debate_id)
+
+# 4) 批次：批次号 + 一笔/多笔资助款；同号同集合重送取回原批次（含空批次）
+batch = svc.create_payment_batch("BATCH-20261207-01", ["FUND-EDU", "FUND-ALUM"])
+for ins in batch["instructions"]:                    # 同一收款人一条正金额指令
+    print(ins["instruction_no"], ins["payee_code"], ins["amount_cents"],
+          [(s["fund_code"], s["amount_cents"]) for s in ins["splits"]])
+
+# 5) 本地模拟银行逐笔回执，再登记进台账（也可直接传 receipt_no/success）
+bank = MockBankGateway(receipt_prefix="RCPT")
+result = bank.success(batch["instructions"][0], receipt_no="RCPT-0001")
+svc.register_bank_receipt(batch["instructions"][0]["instruction_no"], result=result)
+# 失败：bank.failure(ins, receipt_no="RCPT-F1") → 登记后释放占额
+# 便捷：bank.register_batch(svc, svc.get_payment_batch("BATCH-…"),
+#                        fail_instruction_nos=["BATCH-…-I002"])
+
+# 6) 重开后对账
+svc.settlement_reconciliation()          # fundings + rows(五栏) + payee_totals
+svc.payee_report("P001")                # 单个收款人：对账行 + 费用明细 + 全部指令
+svc.list_payment_batches()
+```
+
+语义别名：`register_funding_source / enable_settlement /
+configure_debate_settlement / link_judge_to_payee / create_settlement_batch /
+generate_payment_batch / create_batch / register_bank_result /
+record_bank_receipt / settlement_report / finance_reconciliation /
+reconcile_settlement` 均为上述规范方法的同实现别名。
+
+### 需求 → 实现对照（劳务费结算）
+
+| 题目要求 | 实现 |
+| --- | --- |
+| 登记资助款及拨付额度（可追加） | `register_funding(quota_cents=)` + `add_funding_quota`；表 `funding_sources/funding_quota_grants` 追加台账 |
+| 实辩指定一笔资助款 + 每份成对评分费率；启用后保留原配置 | `enable_debate_settlement` 幂等/改选拒绝；表 `debate_settlements`（`debate_id` 主键） |
+| 用收款人编号关联该场评委；同名按编号区分；未关联可补登记 | `register_payee` + `link_judge_payee(judge_id→payee_code)`；`list_unlinked_judges`；`judge_payee_links.UNIQUE(judge_id)` |
+| 同一人多场实辩、一笔转账多款分担 | 同一 `payee_code` 关联多场 judge 行；指令 `UNIQUE(batch_id,payee_id)` + `payment_instruction_splits` |
+| 已关联评委同分项对双方有效分挣一份；常规/补评同规则 | `FEE_UNIT_SQL` 双队 valid 自连接，不滤 `source`；`list_fee_lines` 可追溯实辩/分项 |
+| 迟报回避使成对失效即扣费 | 费用纯派生，`scores.status='voided'` 后成对 JOIN 消失；`settlement_reconciliation` 实时重算 |
+| 杯赛裁决/暂停/重打不改变已发生费用 | 费用查询不读任何杯赛/场地表；`test_cup_*` 集成用例覆盖采用→暂停→作废并存 |
+| 查当前费用对应的实辩和分项；查尚未关联收款人的费用 | `list_fee_lines` / `unlinked_fee_units` / `debate_settlement_overview` |
+| 批次号选一笔或多笔资助款，逐款结算 | `create_payment_batch(batch_no, funding_refs)`；`payment_batch_fundings` |
+| 可安排额=该款下当前应得−已成功−待回执，下限 0 | `settlement_reconciliation` 与建批内同一公式 `max(0, earned−paid−pending)` |
+| 成功与待回执都占用拨付额度 | `_funding_view.occupied_cents = pending+succeeded splits`；失败不计 |
+| 余额足够全额；不足按可安排额比例整数分，取整后余数大者优先，余数同按收款人编号字典序 | `allocate_proportional`（floor + 最大余数 + `(-remainder, payee_code)`），纯函数单测 + 库内集成 |
+| 同批次同一收款人合成一条正金额指令，保留各款金额 | 跨款 `combined[payee]` 汇总 → 单指令 + splits；零分配不出指令；CHECK `amount_cents>0` |
+| 同号同资助款重送取回原批次（含空批次）；同号改选拒绝 | 批次事务内按 `batch_no` + 资助款 id 集合比较；`BATCH-EMPTY` 与 8 线程同号竞态测试 |
+| 指令与分担待回执期间固定，应得变化仍占额 | 指令/splits 插入后只允许 `status` 终态迁移；触发器禁改金额/编号、禁删 |
+| 银行本地接口按指令编号逐笔返回带回执号成败；成功金额一致；实付归入原分担；失败释放 | `bank.MockBankGateway/BankResult` + `register_bank_receipt`；成功派生 paid splits，失败移出占用 |
+| 同回执重送只记一次；回执号跨指令/终态异回执拒绝 | 事务内三重检查 + `bank_receipts` 两个 UNIQUE + 防改删触发器；专项测试 |
+| 已实付超过当前应得列多付，只用同收款人同一款之后挣得抵扣 | `overpaid=max(0,paid−earned)` 逐 payee×funding；可安排公式天然实现后续费用先抵补；重开时间线测试 |
+| 重开核对原指令/回执、每款剩余额度、按收款人五栏 | `list_payment_batches/get_payment_batch` + `settlement_reconciliation`；持久化测试与演示第 8 节 |
+| 批次/评分/回执跨连接交错符合逐笔结果 | 结算写事务 `BEGIN IMMEDIATE` + 重试 + SQLite 锁串行；4 个并发测试（含混合交错） |
+| 本地接口、示例、测试交付 | `debate_league/settlement.py`、`debate_league/bank.py`、`examples/run_settlement_demo.py`（82 断言）、`tests/test_settlement.py`（42 用例）、`run_settlement_demo.sh` |
+
 ## 数据库表
 
 - `schools / debates / teams / debaters / judges / items`：赛前登记与配置；
@@ -390,8 +598,17 @@ svc.fixture_detail(fixture_id)["venue"]
   venue_closure_impacts / venue_reservations`：全局房间、杯赛场地开关、对阵备选时段、
   封场及其封场前通知快照、预约版本链（兼占场与清场台账）；现行预约部分唯一索引、
   未清场占场部分索引等在 `schema.py` 中定义；
+- `payees / funding_sources / funding_quota_grants / debate_settlements /
+  judge_payee_links / payment_batches / payment_batch_fundings /
+  payment_instructions / payment_instruction_splits / bank_receipts`：劳务费结算
+  七类十张表——收款人编号、资助款与额度追加台账、实辩结算配置（一款一费率）、
+  评委→收款人关联、批次与批次所选资助款、转账指令（一批一收款人一条正金额）、
+  指令的资助款分担、银行终态回执（回执号与指令均唯一）；指令金额/编号/分担与
+  回执另有防改删触发器；
 - `audit_log`：所有关键动作与处置结果的 JSON 轨迹（杯赛动作为 `cup_*` 前缀，
-  场地动作为 `venue_*` 前缀）。
+  场地动作为 `venue_*` 前缀，结算动作为 `payee_* / funding_* /
+  debate_settlement_* / judge_payee_linked / payment_batch_created /
+  bank_receipt_registered`）。
 
 ## 关键语义约定
 
@@ -430,14 +647,33 @@ svc.fixture_detail(fixture_id)["venue"]
     `busy_timeout` 重试 + 库级部分唯一索引兜底；两个 `LeagueService` 连接可分别
     属于赛务与场务线程/进程，重启后从 `venue_reservations` 的 `in_use/cleared`
     状态继续。未启用场地管理的杯赛不经过任何场地闸门。
+16. **劳务费一律整数分、费用纯派生**：费率、额度、指令、分担、回执金额全部是
+    `INTEGER` 分；一份费用 = 已关联评委在同一分项对 A/B 各有一条 `valid` 分，
+    常规与补评同规则；回避作废即从当前应得消失，杯赛/场地状态对费用不可见。
+17. **可安排额与额度占用是两个口径**：收款人可安排额
+    `max(0, 应得−成功实付−待回执)`；资助款余额
+    `额度−(成功分担+待回执分担)`，失败释放。建批先按款余额对各收款人可安排额
+    做全额或最大余数比例分配，再把同收款人跨款分配合成一条指令并固定分担。
+18. **批次幂等以“批次号 + 资助款集合”为键**：重送取回原批次（含空批次与已回执
+    批次的当前视图），同号改选资助款拒绝；指令/分担生成后不可改删，待回执期间
+    应得变化不影响已固定占额。
+19. **回执三重一致性**：成功金额须等于指令；同指令同回执同结果重送幂等；
+    回执号全局唯一、终态指令只接受同一回执——跨指令复用回执号或终态异回执一律
+    拒绝；成功按原 splits 归入各资助款实付，失败释放全部占额。
+20. **多付按“收款人 × 同一资助款”抵扣**：`多付=max(0, 实付−当前应得)`；
+    之后在同一笔资助款下新挣的费用先抵补多付，净额超过已付/待回执的部分才成为
+    新的可安排额；不同资助款之间不净额互抵。
+21. **结算并发同样等价逐笔**：结算写事务 `BEGIN IMMEDIATE` 内完成计算与落库，
+    与评分/回避/回执的其他连接按写锁串行；重开库后所有台账与五栏对账即时可重算。
 
 ## 目录
 
 ```
 debate_league/
-  __init__.py      公共导出（含 VenueMixin / optimize_schedule / parse_utc）
+  __init__.py      公共导出（含 VenueMixin / SettlementMixin / MockBankGateway /
+                   allocate_proportional / optimize_schedule / parse_utc）
   errors.py        领域异常
-  schema.py        建表与防篡改触发器（含杯赛六张表、场地六张表）
+  schema.py        建表与防篡改触发器（含杯赛六张表、场地六张表、结算十张表）
   recusal.py       并查集 / 传递闭包 / 分组展示
   assignment.py    可落地分配回溯求解器
   scoring.py       Fraction 平均、胜负、摘要
@@ -445,16 +681,27 @@ debate_league/
   cup.py           淘汰杯赛：建杯/开赛/采用/暂停引擎/恢复/换胜者重打/查询
   venue.py         场地管理：房间/备选时段/封场/最优排场 DFS/封场修订/
                    现场放行/按实辩清场/三桶查询/并发事务
-  service.py       LeagueService 事务化应用服务（VenueMixin + CupMixin，挂接暂停引擎）
+  settlement.py    劳务费结算：资助款额度台账/收款人关联/成对费用派生/
+                   最大余数比例分配/批次幂等/指令与多款分担/银行回执规则/
+                   多付抵扣/五栏对账/并发事务与语义别名
+  bank.py          本地模拟银行：BankResult / MockBankGateway（脚本化成败、
+                   回执号生成、register_batch 逐笔登记）
+  service.py       LeagueService 事务化应用服务
+                   （SettlementMixin + VenueMixin + CupMixin，挂接暂停引擎）
 examples/
-  run_demo.py        单场端到端例子（五类流程 + 断言 + JSON 报告）
-  run_cup_demo.py    杯赛端到端例子（46 项断言 + JSON 报告）
-  run_venue_demo.py  场地端到端例子（57 项断言 + 4 份 JSON 报告）
+  run_demo.py          单场端到端例子（五类流程 + 断言 + JSON 报告）
+  run_cup_demo.py      杯赛端到端例子（46 项断言 + JSON 报告）
+  run_venue_demo.py    场地端到端例子（57 项断言 + 4 份 JSON 报告）
+  run_settlement_demo.py 劳务费结算端到端例子（82 项断言 + 5 份 JSON 报告 +
+                         8 线程并发建批/4 连接并发回执）
 tests/
   test_debate_league.py  27 个 unittest 用例（含两份演示的 -I 子进程集成测试）
-  test_cup.py            25 个杯赛 unittest 用例
-  test_venue.py         25 个场地 unittest 用例（优化器/封场/放行/清场/
+  test_cup.py            26 个杯赛 unittest 用例
+  test_venue.py          25 个场地 unittest 用例（优化器/封场/放行/清场/
                          换胜者重打/持久化/多线程并发/演示子进程）
-run_demo.sh
+  test_settlement.py     42 个结算 unittest 用例（分配算法/费用派生/回避扣费/
+                         批次幂等与比例/回执冲突/多付抵扣/重开持久化/
+                         杯赛共存/4 组多连接并发/演示 -I 子进程）
+run_demo.sh / run_venue_demo.sh / run_settlement_demo.sh
 pyproject.toml
 ```

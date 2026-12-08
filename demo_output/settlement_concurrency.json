@@ -1,0 +1,140 @@
+{
+  "batch_outcomes": [
+    {
+      "thread": 5,
+      "batch_id": 1,
+      "batch_no": "CC-B05",
+      "instruction_count": 4,
+      "total": 6000,
+      "replay": false
+    },
+    {
+      "thread": 7,
+      "batch_id": 2,
+      "batch_no": "CC-B07",
+      "instruction_count": 0,
+      "total": 0,
+      "replay": false
+    },
+    {
+      "thread": 1,
+      "batch_id": 3,
+      "batch_no": "CC-B01",
+      "instruction_count": 0,
+      "total": 0,
+      "replay": false
+    },
+    {
+      "thread": 6,
+      "batch_id": 4,
+      "batch_no": "CC-B06",
+      "instruction_count": 0,
+      "total": 0,
+      "replay": false
+    },
+    {
+      "thread": 4,
+      "batch_id": 5,
+      "batch_no": "CC-B04",
+      "instruction_count": 0,
+      "total": 0,
+      "replay": false
+    },
+    {
+      "thread": 2,
+      "batch_id": 6,
+      "batch_no": "CC-B02",
+      "instruction_count": 0,
+      "total": 0,
+      "replay": false
+    },
+    {
+      "thread": 3,
+      "batch_id": 7,
+      "batch_no": "CC-B03",
+      "instruction_count": 0,
+      "total": 0,
+      "replay": false
+    },
+    {
+      "thread": 0,
+      "batch_id": 8,
+      "batch_no": "CC-B00",
+      "instruction_count": 0,
+      "total": 0,
+      "replay": false
+    }
+  ],
+  "winner_batch_no": "CC-B05",
+  "expected_alloc": {
+    "CC1": 2400,
+    "CC2": 1800,
+    "CC3": 1200,
+    "CC4": 600
+  },
+  "winner_alloc": {
+    "CC1": 2400,
+    "CC2": 1800,
+    "CC3": 1200,
+    "CC4": 600
+  },
+  "receipt_errors": [],
+  "reconciliation_rows": [
+    {
+      "payee_id": 1,
+      "payee_code": "CC1",
+      "payee_name": "CC1",
+      "funding_id": 1,
+      "fund_code": "FUND-CONC",
+      "fund_name": "并发额度款",
+      "earned_cents": 4000,
+      "pending_cents": 0,
+      "paid_cents": 2400,
+      "failed_cents": 0,
+      "overpaid_cents": 0,
+      "available_cents": 1600
+    },
+    {
+      "payee_id": 2,
+      "payee_code": "CC2",
+      "payee_name": "CC2",
+      "funding_id": 1,
+      "fund_code": "FUND-CONC",
+      "fund_name": "并发额度款",
+      "earned_cents": 3000,
+      "pending_cents": 0,
+      "paid_cents": 1800,
+      "failed_cents": 0,
+      "overpaid_cents": 0,
+      "available_cents": 1200
+    },
+    {
+      "payee_id": 3,
+      "payee_code": "CC3",
+      "payee_name": "CC3",
+      "funding_id": 1,
+      "fund_code": "FUND-CONC",
+      "fund_name": "并发额度款",
+      "earned_cents": 2000,
+      "pending_cents": 0,
+      "paid_cents": 1200,
+      "failed_cents": 0,
+      "overpaid_cents": 0,
+      "available_cents": 800
+    },
+    {
+      "payee_id": 4,
+      "payee_code": "CC4",
+      "payee_name": "CC4",
+      "funding_id": 1,
+      "fund_code": "FUND-CONC",
+      "fund_name": "并发额度款",
+      "earned_cents": 1000,
+      "pending_cents": 0,
+      "paid_cents": 600,
+      "failed_cents": 0,
+      "overpaid_cents": 0,
+      "available_cents": 400
+    }
+  ]
+}

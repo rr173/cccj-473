@@ -406,6 +406,189 @@ CREATE INDEX IF NOT EXISTS idx_venue_reservation_debate
 CREATE INDEX IF NOT EXISTS idx_venue_reservation_occupancy
     ON venue_reservations(room_id, cleared_at)
     WHERE opened_at IS NOT NULL AND cleared_at IS NULL;
+
+-- ============================================================ 劳务费结算
+-- 全部金额一律以整数分（cents）存储与计算，绝不使用浮点。
+-- 业务链路：资助款（可追加拨付额度）→ 实辩结算配置（一笔资助款 + 每份成对
+-- 评分费率）→ 评委登记行关联收款人编号 → 当前有效成对评分派生应得费用 →
+-- 批次按资助款分别分配 → 同一收款人在同批合成一条指令并保留资助款分担 →
+-- 本地模拟银行逐笔回执 → 对账（应得/待回执/实付/多付/可安排）。
+
+-- 收款人（财务侧编号；同一自然人参加多场实辩时，各场评委行关联同一编号）。
+CREATE TABLE IF NOT EXISTS payees (
+    id           INTEGER PRIMARY KEY,
+    payee_code   TEXT NOT NULL UNIQUE,   -- 收款人编号；比例分余数并列时按其字典序裁决
+    name         TEXT NOT NULL,
+    account_ref  TEXT,                   -- 银行模拟接口使用的账号/收款人参考（可选）
+    created_at   TEXT NOT NULL,
+    note         TEXT
+);
+
+-- 资助款：一笔经费来源；quota_cents 为累计拨付额度（分），追加只走台账。
+CREATE TABLE IF NOT EXISTS funding_sources (
+    id           INTEGER PRIMARY KEY,
+    fund_code    TEXT NOT NULL UNIQUE,
+    name         TEXT NOT NULL,
+    quota_cents  INTEGER NOT NULL DEFAULT 0 CHECK (quota_cents >= 0),
+    created_at   TEXT NOT NULL,
+    note         TEXT
+);
+
+-- 拨付额度追加台账：初始额度与每次追加各一行，只追加不修改。
+CREATE TABLE IF NOT EXISTS funding_quota_grants (
+    id           INTEGER PRIMARY KEY,
+    funding_id   INTEGER NOT NULL REFERENCES funding_sources(id) ON DELETE RESTRICT,
+    amount_cents INTEGER NOT NULL CHECK (amount_cents > 0),
+    granted_at   TEXT NOT NULL,
+    actor        TEXT,
+    note         TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_funding_grants_funding
+    ON funding_quota_grants(funding_id);
+
+-- 实辩结算配置：一场实辩至多一条；启用后资助款与费率保留不变（幂等重入或拒绝改选）。
+-- rate_cents = 该场“每份成对评分”的劳务费费率（整数分）。
+CREATE TABLE IF NOT EXISTS debate_settlements (
+    debate_id   INTEGER PRIMARY KEY REFERENCES debates(id) ON DELETE RESTRICT,
+    funding_id  INTEGER NOT NULL REFERENCES funding_sources(id) ON DELETE RESTRICT,
+    rate_cents  INTEGER NOT NULL CHECK (rate_cents >= 0),
+    enabled_at  TEXT NOT NULL,
+    enabled_by  TEXT,
+    note        TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_debate_settlement_funding
+    ON debate_settlements(funding_id);
+
+-- 评委登记行 → 收款人编号关联。judges 行本身属于唯一实辩（同名评委按 judge id
+-- 区分），故 UNIQUE(judge_id)：一名评委登记行至多关联一个收款人。
+CREATE TABLE IF NOT EXISTS judge_payee_links (
+    id         INTEGER PRIMARY KEY,
+    debate_id  INTEGER NOT NULL REFERENCES debates(id) ON DELETE RESTRICT,
+    judge_id   INTEGER NOT NULL REFERENCES judges(id) ON DELETE RESTRICT,
+    payee_id   INTEGER NOT NULL REFERENCES payees(id) ON DELETE RESTRICT,
+    linked_at  TEXT NOT NULL,
+    linked_by  TEXT,
+    note       TEXT,
+    UNIQUE (judge_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_jpl_payee ON judge_payee_links(payee_id);
+CREATE INDEX IF NOT EXISTS idx_jpl_debate ON judge_payee_links(debate_id);
+
+-- 付款批次：批次号业务唯一；(批次号, 所选资助款集合) 相同的重送取回原批次
+-- （含空批次），同号改选资助款由服务层拒绝。
+CREATE TABLE IF NOT EXISTS payment_batches (
+    id          INTEGER PRIMARY KEY,
+    batch_no    TEXT NOT NULL UNIQUE,
+    created_at  TEXT NOT NULL,
+    created_by  TEXT,
+    note        TEXT,
+    is_empty    INTEGER NOT NULL DEFAULT 0 CHECK (is_empty IN (0, 1))
+);
+
+-- 批次所选资助款（一个批次可选一笔或多笔；逐款独立结算）。
+CREATE TABLE IF NOT EXISTS payment_batch_fundings (
+    id         INTEGER PRIMARY KEY,
+    batch_id   INTEGER NOT NULL REFERENCES payment_batches(id) ON DELETE RESTRICT,
+    funding_id INTEGER NOT NULL REFERENCES funding_sources(id) ON DELETE RESTRICT,
+    UNIQUE (batch_id, funding_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_pbf_funding ON payment_batch_fundings(funding_id);
+
+-- 转账指令：一个批次 × 一个收款人至多一条；amount_cents 为各资助款分担之和，
+-- 恒为正整数分。指令与分担在生成后固定，待回执期间应得变化也不改写。
+CREATE TABLE IF NOT EXISTS payment_instructions (
+    id             INTEGER PRIMARY KEY,
+    instruction_no TEXT NOT NULL UNIQUE,
+    batch_id       INTEGER NOT NULL REFERENCES payment_batches(id) ON DELETE RESTRICT,
+    payee_id       INTEGER NOT NULL REFERENCES payees(id) ON DELETE RESTRICT,
+    amount_cents   INTEGER NOT NULL CHECK (amount_cents > 0),
+    status         TEXT NOT NULL DEFAULT 'pending'
+                   CHECK (status IN ('pending', 'succeeded', 'failed')),
+    created_at     TEXT NOT NULL,
+    submitted_at   TEXT,
+    terminal_at    TEXT,
+    note           TEXT,
+    UNIQUE (batch_id, payee_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_pi_batch ON payment_instructions(batch_id);
+CREATE INDEX IF NOT EXISTS idx_pi_payee ON payment_instructions(payee_id);
+CREATE INDEX IF NOT EXISTS idx_pi_status ON payment_instructions(status);
+
+-- 指令的资助款分担（一行 = 该指令由某笔资助款承担的整数分；只追加）。
+CREATE TABLE IF NOT EXISTS payment_instruction_splits (
+    id             INTEGER PRIMARY KEY,
+    instruction_id INTEGER NOT NULL REFERENCES payment_instructions(id) ON DELETE RESTRICT,
+    funding_id     INTEGER NOT NULL REFERENCES funding_sources(id) ON DELETE RESTRICT,
+    amount_cents   INTEGER NOT NULL CHECK (amount_cents > 0),
+    UNIQUE (instruction_id, funding_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_pis_funding ON payment_instruction_splits(funding_id);
+
+-- 银行回执：一条指令至多一条终态回执；回执号全局唯一（同回执重送只记一次，
+-- 同一回执号不得用于不同指令）。
+CREATE TABLE IF NOT EXISTS bank_receipts (
+    id                    INTEGER PRIMARY KEY,
+    instruction_id        INTEGER NOT NULL UNIQUE
+                          REFERENCES payment_instructions(id) ON DELETE RESTRICT,
+    receipt_no            TEXT NOT NULL UNIQUE,
+    outcome               TEXT NOT NULL CHECK (outcome IN ('success', 'failed')),
+    reported_amount_cents INTEGER,
+    bank_message          TEXT,
+    raw_json              TEXT,
+    received_at           TEXT NOT NULL,
+    registered_at         TEXT NOT NULL,
+    registered_by         TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_br_receipt_no ON bank_receipts(receipt_no);
+
+-- 结算台账防篡改：指令金额/编号与分担、回执一旦生成不得改写或删除；
+-- 指令状态仅允许 pending -> succeeded/failed 的终态迁移（由服务层保证）。
+CREATE TRIGGER IF NOT EXISTS trg_pi_no_delete
+BEFORE DELETE ON payment_instructions
+BEGIN
+    SELECT RAISE(ABORT, '付款指令只可追加终态，禁止删除');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_pi_protected_update
+BEFORE UPDATE ON payment_instructions
+WHEN NEW.instruction_no <> OLD.instruction_no
+  OR NEW.batch_id <> OLD.batch_id
+  OR NEW.payee_id <> OLD.payee_id
+  OR NEW.amount_cents <> OLD.amount_cents
+BEGIN
+    SELECT RAISE(ABORT, '付款指令编号/收款人/金额/批次固定，禁止修改');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_pis_no_update
+BEFORE UPDATE ON payment_instruction_splits
+BEGIN
+    SELECT RAISE(ABORT, '资金分担生成后固定，禁止修改');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_pis_no_delete
+BEFORE DELETE ON payment_instruction_splits
+BEGIN
+    SELECT RAISE(ABORT, '资金分担只可追加，禁止删除');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_br_no_update
+BEFORE UPDATE ON bank_receipts
+BEGIN
+    SELECT RAISE(ABORT, '银行回执只追加，禁止修改');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_br_no_delete
+BEFORE DELETE ON bank_receipts
+BEGIN
+    SELECT RAISE(ABORT, '银行回执只追加，禁止删除');
+END;
 """
 
 

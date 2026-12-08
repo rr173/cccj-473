@@ -1,0 +1,627 @@
+[
+  {
+    "id": 1,
+    "batch_no": "BATCH-TIGHT",
+    "created_at": "2026-12-07T08:00:00+00:00",
+    "created_by": "财务",
+    "note": null,
+    "is_empty": 0,
+    "fundings": [
+      {
+        "id": 3,
+        "fund_code": "FUND-TIGHT",
+        "name": "小额比例分配专项",
+        "quota_cents": 100,
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "note": "1.00 元，专门演示不足额比例分配",
+        "granted_cents": 100,
+        "pending_cents": 0,
+        "paid_cents": 100,
+        "occupied_cents": 100,
+        "remaining_cents": 0,
+        "earned_cents": 6000
+      }
+    ],
+    "instructions": [
+      {
+        "id": 1,
+        "instruction_no": "BATCH-TIGHT-I001",
+        "batch_id": 1,
+        "payee_id": 10,
+        "amount_cents": 17,
+        "status": "succeeded",
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "submitted_at": null,
+        "terminal_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "payee_code": "P010",
+        "payee_name": "钱一",
+        "batch_no": "BATCH-TIGHT",
+        "splits": [
+          {
+            "id": 1,
+            "instruction_id": 1,
+            "funding_id": 3,
+            "amount_cents": 17,
+            "fund_code": "FUND-TIGHT",
+            "fund_name": "小额比例分配专项"
+          }
+        ],
+        "receipt": {
+          "id": 7,
+          "instruction_id": 1,
+          "receipt_no": "RCPT-DEMO-000001",
+          "outcome": "success",
+          "reported_amount_cents": 17,
+          "bank_message": "模拟银行：转账成功",
+          "raw_json": "{\"instruction_no\": \"BATCH-TIGHT-I001\", \"receipt_no\": \"RCPT-DEMO-000001\", \"success\": true, \"outcome\": \"success\", \"amount_cents\": 17, \"payee_code\": \"P010\", \"message\": \"模拟银行：转账成功\", \"at\": null}",
+          "received_at": "2026-12-07T08:00:00+00:00",
+          "registered_at": "2026-12-07T08:00:00+00:00",
+          "registered_by": "模拟银行逐笔回单"
+        }
+      },
+      {
+        "id": 2,
+        "instruction_no": "BATCH-TIGHT-I002",
+        "batch_id": 1,
+        "payee_id": 11,
+        "amount_cents": 33,
+        "status": "succeeded",
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "submitted_at": null,
+        "terminal_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "payee_code": "P011",
+        "payee_name": "孙二",
+        "batch_no": "BATCH-TIGHT",
+        "splits": [
+          {
+            "id": 2,
+            "instruction_id": 2,
+            "funding_id": 3,
+            "amount_cents": 33,
+            "fund_code": "FUND-TIGHT",
+            "fund_name": "小额比例分配专项"
+          }
+        ],
+        "receipt": {
+          "id": 8,
+          "instruction_id": 2,
+          "receipt_no": "RCPT-DEMO-000002",
+          "outcome": "success",
+          "reported_amount_cents": 33,
+          "bank_message": "模拟银行：转账成功",
+          "raw_json": "{\"instruction_no\": \"BATCH-TIGHT-I002\", \"receipt_no\": \"RCPT-DEMO-000002\", \"success\": true, \"outcome\": \"success\", \"amount_cents\": 33, \"payee_code\": \"P011\", \"message\": \"模拟银行：转账成功\", \"at\": null}",
+          "received_at": "2026-12-07T08:00:00+00:00",
+          "registered_at": "2026-12-07T08:00:00+00:00",
+          "registered_by": "模拟银行逐笔回单"
+        }
+      },
+      {
+        "id": 3,
+        "instruction_no": "BATCH-TIGHT-I003",
+        "batch_id": 1,
+        "payee_id": 12,
+        "amount_cents": 50,
+        "status": "succeeded",
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "submitted_at": null,
+        "terminal_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "payee_code": "P012",
+        "payee_name": "李三",
+        "batch_no": "BATCH-TIGHT",
+        "splits": [
+          {
+            "id": 3,
+            "instruction_id": 3,
+            "funding_id": 3,
+            "amount_cents": 50,
+            "fund_code": "FUND-TIGHT",
+            "fund_name": "小额比例分配专项"
+          }
+        ],
+        "receipt": {
+          "id": 9,
+          "instruction_id": 3,
+          "receipt_no": "RCPT-DEMO-000003",
+          "outcome": "success",
+          "reported_amount_cents": 50,
+          "bank_message": "模拟银行：转账成功",
+          "raw_json": "{\"instruction_no\": \"BATCH-TIGHT-I003\", \"receipt_no\": \"RCPT-DEMO-000003\", \"success\": true, \"outcome\": \"success\", \"amount_cents\": 50, \"payee_code\": \"P012\", \"message\": \"模拟银行：转账成功\", \"at\": null}",
+          "received_at": "2026-12-07T08:00:00+00:00",
+          "registered_at": "2026-12-07T08:00:00+00:00",
+          "registered_by": "模拟银行逐笔回单"
+        }
+      }
+    ],
+    "instruction_count": 3,
+    "total_amount_cents": 100,
+    "pending_count": 0,
+    "succeeded_count": 3,
+    "failed_count": 0,
+    "all_terminal": true
+  },
+  {
+    "id": 2,
+    "batch_no": "BATCH-TIE",
+    "created_at": "2026-12-07T08:00:00+00:00",
+    "created_by": "财务",
+    "note": null,
+    "is_empty": 0,
+    "fundings": [
+      {
+        "id": 4,
+        "fund_code": "FUND-TIE",
+        "name": "余数并列裁决专项",
+        "quota_cents": 1,
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "granted_cents": 1,
+        "pending_cents": 0,
+        "paid_cents": 1,
+        "occupied_cents": 1,
+        "remaining_cents": 0,
+        "earned_cents": 2000
+      }
+    ],
+    "instructions": [
+      {
+        "id": 4,
+        "instruction_no": "BATCH-TIE-I001",
+        "batch_id": 2,
+        "payee_id": 13,
+        "amount_cents": 1,
+        "status": "succeeded",
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "submitted_at": null,
+        "terminal_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "payee_code": "PAY-A",
+        "payee_name": "余数甲",
+        "batch_no": "BATCH-TIE",
+        "splits": [
+          {
+            "id": 4,
+            "instruction_id": 4,
+            "funding_id": 4,
+            "amount_cents": 1,
+            "fund_code": "FUND-TIE",
+            "fund_name": "余数并列裁决专项"
+          }
+        ],
+        "receipt": {
+          "id": 10,
+          "instruction_id": 4,
+          "receipt_no": "RCPT-DEMO-000004",
+          "outcome": "success",
+          "reported_amount_cents": 1,
+          "bank_message": "模拟银行：转账成功",
+          "raw_json": "{\"instruction_no\": \"BATCH-TIE-I001\", \"receipt_no\": \"RCPT-DEMO-000004\", \"success\": true, \"outcome\": \"success\", \"amount_cents\": 1, \"payee_code\": \"PAY-A\", \"message\": \"模拟银行：转账成功\", \"at\": null}",
+          "received_at": "2026-12-07T08:00:00+00:00",
+          "registered_at": "2026-12-07T08:00:00+00:00",
+          "registered_by": "模拟银行逐笔回单"
+        }
+      }
+    ],
+    "instruction_count": 1,
+    "total_amount_cents": 1,
+    "pending_count": 0,
+    "succeeded_count": 1,
+    "failed_count": 0,
+    "all_terminal": true
+  },
+  {
+    "id": 3,
+    "batch_no": "BATCH-EMPTY",
+    "created_at": "2026-12-07T08:00:00+00:00",
+    "created_by": "财务",
+    "note": null,
+    "is_empty": 1,
+    "fundings": [
+      {
+        "id": 5,
+        "fund_code": "FUND-DORMANT",
+        "name": "暂未启用资助款",
+        "quota_cents": 5000,
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "granted_cents": 5000,
+        "pending_cents": 0,
+        "paid_cents": 0,
+        "occupied_cents": 0,
+        "remaining_cents": 5000,
+        "earned_cents": 0
+      }
+    ],
+    "instructions": [],
+    "instruction_count": 0,
+    "total_amount_cents": 0,
+    "pending_count": 0,
+    "succeeded_count": 0,
+    "failed_count": 0,
+    "all_terminal": true
+  },
+  {
+    "id": 4,
+    "batch_no": "BATCH-01",
+    "created_at": "2026-12-07T08:00:00+00:00",
+    "created_by": "财务小周",
+    "note": "12 月评委劳务费第一批",
+    "is_empty": 0,
+    "fundings": [
+      {
+        "id": 1,
+        "fund_code": "FUND-EDU",
+        "name": "市教育局劳务费专项",
+        "quota_cents": 120000,
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "note": "初始拨付 1000.00 元",
+        "granted_cents": 120000,
+        "pending_cents": 0,
+        "paid_cents": 33000,
+        "occupied_cents": 33000,
+        "remaining_cents": 87000,
+        "earned_cents": 33000
+      },
+      {
+        "id": 2,
+        "fund_code": "FUND-ALUM",
+        "name": "校友基金会资助",
+        "quota_cents": 80000,
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "granted_cents": 80000,
+        "pending_cents": 0,
+        "paid_cents": 6000,
+        "occupied_cents": 6000,
+        "remaining_cents": 74000,
+        "earned_cents": 6000
+      }
+    ],
+    "instructions": [
+      {
+        "id": 5,
+        "instruction_no": "BATCH-01-I001",
+        "batch_id": 4,
+        "payee_id": 1,
+        "amount_cents": 9000,
+        "status": "succeeded",
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "submitted_at": null,
+        "terminal_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "payee_code": "P001",
+        "payee_name": "王建国",
+        "batch_no": "BATCH-01",
+        "splits": [
+          {
+            "id": 5,
+            "instruction_id": 5,
+            "funding_id": 1,
+            "amount_cents": 9000,
+            "fund_code": "FUND-EDU",
+            "fund_name": "市教育局劳务费专项"
+          }
+        ],
+        "receipt": {
+          "id": 1,
+          "instruction_id": 5,
+          "receipt_no": "RCPT-0001",
+          "outcome": "success",
+          "reported_amount_cents": 9000,
+          "bank_message": "模拟银行：转账成功",
+          "raw_json": "{\"instruction_no\": \"BATCH-01-I001\", \"receipt_no\": \"RCPT-0001\", \"success\": true, \"outcome\": \"success\", \"amount_cents\": 9000, \"payee_code\": \"P001\", \"message\": \"模拟银行：转账成功\", \"at\": null}",
+          "received_at": "2026-12-07T08:00:00+00:00",
+          "registered_at": "2026-12-07T08:00:00+00:00",
+          "registered_by": "银行回单登记"
+        }
+      },
+      {
+        "id": 6,
+        "instruction_no": "BATCH-01-I002",
+        "batch_id": 4,
+        "payee_id": 2,
+        "amount_cents": 10000,
+        "status": "failed",
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "submitted_at": null,
+        "terminal_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "payee_code": "P002",
+        "payee_name": "李婉",
+        "batch_no": "BATCH-01",
+        "splits": [
+          {
+            "id": 6,
+            "instruction_id": 6,
+            "funding_id": 1,
+            "amount_cents": 10000,
+            "fund_code": "FUND-EDU",
+            "fund_name": "市教育局劳务费专项"
+          }
+        ],
+        "receipt": {
+          "id": 2,
+          "instruction_id": 6,
+          "receipt_no": "RCPT-FAIL-0002",
+          "outcome": "failed",
+          "reported_amount_cents": 10000,
+          "bank_message": "模拟银行：收款人户名与账号不符",
+          "raw_json": "{\"instruction_no\": \"BATCH-01-I002\", \"receipt_no\": \"RCPT-FAIL-0002\", \"success\": false, \"outcome\": \"failed\", \"amount_cents\": 10000, \"payee_code\": \"P002\", \"message\": \"模拟银行：收款人户名与账号不符\", \"at\": null}",
+          "received_at": "2026-12-07T08:00:00+00:00",
+          "registered_at": "2026-12-07T08:00:00+00:00",
+          "registered_by": "银行回单登记"
+        }
+      },
+      {
+        "id": 7,
+        "instruction_no": "BATCH-01-I003",
+        "batch_id": 4,
+        "payee_id": 3,
+        "amount_cents": 7000,
+        "status": "succeeded",
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "submitted_at": null,
+        "terminal_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "payee_code": "P003",
+        "payee_name": "张敏",
+        "batch_no": "BATCH-01",
+        "splits": [
+          {
+            "id": 7,
+            "instruction_id": 7,
+            "funding_id": 1,
+            "amount_cents": 4000,
+            "fund_code": "FUND-EDU",
+            "fund_name": "市教育局劳务费专项"
+          },
+          {
+            "id": 8,
+            "instruction_id": 7,
+            "funding_id": 2,
+            "amount_cents": 3000,
+            "fund_code": "FUND-ALUM",
+            "fund_name": "校友基金会资助"
+          }
+        ],
+        "receipt": {
+          "id": 3,
+          "instruction_id": 7,
+          "receipt_no": "RCPT-0003",
+          "outcome": "success",
+          "reported_amount_cents": 7000,
+          "bank_message": "模拟银行：转账成功",
+          "raw_json": "{\"instruction_no\": \"BATCH-01-I003\", \"receipt_no\": \"RCPT-0003\", \"success\": true, \"outcome\": \"success\", \"amount_cents\": 7000, \"payee_code\": \"P003\", \"message\": \"模拟银行：转账成功\", \"at\": null}",
+          "received_at": "2026-12-07T08:00:00+00:00",
+          "registered_at": "2026-12-07T08:00:00+00:00",
+          "registered_by": "银行回单登记"
+        }
+      },
+      {
+        "id": 8,
+        "instruction_no": "BATCH-01-I004",
+        "batch_id": 4,
+        "payee_id": 5,
+        "amount_cents": 4000,
+        "status": "succeeded",
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "submitted_at": null,
+        "terminal_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "payee_code": "P005",
+        "payee_name": "陈默（二中场）",
+        "batch_no": "BATCH-01",
+        "splits": [
+          {
+            "id": 9,
+            "instruction_id": 8,
+            "funding_id": 1,
+            "amount_cents": 4000,
+            "fund_code": "FUND-EDU",
+            "fund_name": "市教育局劳务费专项"
+          }
+        ],
+        "receipt": {
+          "id": 4,
+          "instruction_id": 8,
+          "receipt_no": "RCPT-0004",
+          "outcome": "success",
+          "reported_amount_cents": 4000,
+          "bank_message": "模拟银行：转账成功",
+          "raw_json": "{\"instruction_no\": \"BATCH-01-I004\", \"receipt_no\": \"RCPT-0004\", \"success\": true, \"outcome\": \"success\", \"amount_cents\": 4000, \"payee_code\": \"P005\", \"message\": \"模拟银行：转账成功\", \"at\": null}",
+          "received_at": "2026-12-07T08:00:00+00:00",
+          "registered_at": "2026-12-07T08:00:00+00:00",
+          "registered_by": "银行回单登记"
+        }
+      },
+      {
+        "id": 9,
+        "instruction_no": "BATCH-01-I005",
+        "batch_id": 4,
+        "payee_id": 6,
+        "amount_cents": 5000,
+        "status": "succeeded",
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "submitted_at": null,
+        "terminal_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "payee_code": "P006",
+        "payee_name": "孙丽",
+        "batch_no": "BATCH-01",
+        "splits": [
+          {
+            "id": 10,
+            "instruction_id": 9,
+            "funding_id": 1,
+            "amount_cents": 5000,
+            "fund_code": "FUND-EDU",
+            "fund_name": "市教育局劳务费专项"
+          }
+        ],
+        "receipt": {
+          "id": 5,
+          "instruction_id": 9,
+          "receipt_no": "RCPT-0005",
+          "outcome": "success",
+          "reported_amount_cents": 5000,
+          "bank_message": "模拟银行：转账成功",
+          "raw_json": "{\"instruction_no\": \"BATCH-01-I005\", \"receipt_no\": \"RCPT-0005\", \"success\": true, \"outcome\": \"success\", \"amount_cents\": 5000, \"payee_code\": \"P006\", \"message\": \"模拟银行：转账成功\", \"at\": null}",
+          "received_at": "2026-12-07T08:00:00+00:00",
+          "registered_at": "2026-12-07T08:00:00+00:00",
+          "registered_by": "银行回单登记"
+        }
+      },
+      {
+        "id": 10,
+        "instruction_no": "BATCH-01-I006",
+        "batch_id": 4,
+        "payee_id": 9,
+        "amount_cents": 3000,
+        "status": "succeeded",
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "submitted_at": null,
+        "terminal_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "payee_code": "P009",
+        "payee_name": "吴迪",
+        "batch_no": "BATCH-01",
+        "splits": [
+          {
+            "id": 11,
+            "instruction_id": 10,
+            "funding_id": 2,
+            "amount_cents": 3000,
+            "fund_code": "FUND-ALUM",
+            "fund_name": "校友基金会资助"
+          }
+        ],
+        "receipt": {
+          "id": 6,
+          "instruction_id": 10,
+          "receipt_no": "RCPT-0006",
+          "outcome": "success",
+          "reported_amount_cents": 3000,
+          "bank_message": "模拟银行：转账成功",
+          "raw_json": "{\"instruction_no\": \"BATCH-01-I006\", \"receipt_no\": \"RCPT-0006\", \"success\": true, \"outcome\": \"success\", \"amount_cents\": 3000, \"payee_code\": \"P009\", \"message\": \"模拟银行：转账成功\", \"at\": null}",
+          "received_at": "2026-12-07T08:00:00+00:00",
+          "registered_at": "2026-12-07T08:00:00+00:00",
+          "registered_by": "银行回单登记"
+        }
+      }
+    ],
+    "instruction_count": 6,
+    "total_amount_cents": 38000,
+    "pending_count": 0,
+    "succeeded_count": 5,
+    "failed_count": 1,
+    "all_terminal": true
+  },
+  {
+    "id": 5,
+    "batch_no": "BATCH-03",
+    "created_at": "2026-12-07T08:00:00+00:00",
+    "created_by": "财务小周",
+    "note": null,
+    "is_empty": 0,
+    "fundings": [
+      {
+        "id": 1,
+        "fund_code": "FUND-EDU",
+        "name": "市教育局劳务费专项",
+        "quota_cents": 120000,
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "note": "初始拨付 1000.00 元",
+        "granted_cents": 120000,
+        "pending_cents": 0,
+        "paid_cents": 33000,
+        "occupied_cents": 33000,
+        "remaining_cents": 87000,
+        "earned_cents": 33000
+      }
+    ],
+    "instructions": [
+      {
+        "id": 11,
+        "instruction_no": "BATCH-03-I001",
+        "batch_id": 5,
+        "payee_id": 2,
+        "amount_cents": 10000,
+        "status": "succeeded",
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "submitted_at": null,
+        "terminal_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "payee_code": "P002",
+        "payee_name": "李婉",
+        "batch_no": "BATCH-03",
+        "splits": [
+          {
+            "id": 12,
+            "instruction_id": 11,
+            "funding_id": 1,
+            "amount_cents": 10000,
+            "fund_code": "FUND-EDU",
+            "fund_name": "市教育局劳务费专项"
+          }
+        ],
+        "receipt": {
+          "id": 11,
+          "instruction_id": 11,
+          "receipt_no": "RCPT-0007",
+          "outcome": "success",
+          "reported_amount_cents": 10000,
+          "bank_message": null,
+          "raw_json": null,
+          "received_at": "2026-12-07T08:00:00+00:00",
+          "registered_at": "2026-12-07T08:00:00+00:00",
+          "registered_by": "银行回单登记"
+        }
+      },
+      {
+        "id": 12,
+        "instruction_no": "BATCH-03-I002",
+        "batch_id": 5,
+        "payee_id": 6,
+        "amount_cents": 1000,
+        "status": "succeeded",
+        "created_at": "2026-12-07T08:00:00+00:00",
+        "submitted_at": null,
+        "terminal_at": "2026-12-07T08:00:00+00:00",
+        "note": null,
+        "payee_code": "P006",
+        "payee_name": "孙丽",
+        "batch_no": "BATCH-03",
+        "splits": [
+          {
+            "id": 13,
+            "instruction_id": 12,
+            "funding_id": 1,
+            "amount_cents": 1000,
+            "fund_code": "FUND-EDU",
+            "fund_name": "市教育局劳务费专项"
+          }
+        ],
+        "receipt": {
+          "id": 12,
+          "instruction_id": 12,
+          "receipt_no": "RCPT-0008",
+          "outcome": "success",
+          "reported_amount_cents": 1000,
+          "bank_message": null,
+          "raw_json": null,
+          "received_at": "2026-12-07T08:00:00+00:00",
+          "registered_at": "2026-12-07T08:00:00+00:00",
+          "registered_by": "银行回单登记"
+        }
+      }
+    ],
+    "instruction_count": 2,
+    "total_amount_cents": 11000,
+    "pending_count": 0,
+    "succeeded_count": 2,
+    "failed_count": 0,
+    "all_terminal": true
+  }
+]

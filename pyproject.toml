@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "debate-league"
-version = "1.0.0"
-description = "校际辩论联赛 Python + SQLite 后端：回避登记、分项指派、双队评分、有理数胜负签章与补评追溯"
+version = "1.3.0"
+description = "校际辩论联赛 Python + SQLite 后端：回避登记、分项指派、双队评分、有理数胜负签章、补评追溯、淘汰杯赛、场地排场与评委劳务费结算（批次/银行回执/对账）"
 requires-python = ">=3.10"
 dependencies = []
 

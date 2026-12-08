@@ -11,6 +11,7 @@ from typing import Any, Callable, Dict, Iterable, List, Optional, Tuple
 
 from .assignment import solve_assignment
 from .cup import CupMixin, score_fingerprint
+from .settlement import SettlementMixin
 from .venue import VenueMixin
 from .errors import (
     AssignmentImpossible,
@@ -29,7 +30,7 @@ def default_clock() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-class LeagueService(VenueMixin, CupMixin):
+class LeagueService(SettlementMixin, VenueMixin, CupMixin):
     def __init__(self, db_path: str = ":memory:", clock: Optional[Callable[[], str]] = None):
         self.db_path = str(db_path)
         self.clock = clock or default_clock
